@@ -2,156 +2,195 @@
 {% block title %}Future Solutions | Global Logistics & Supply Chain Excellence{% endblock %}
 {% block content %}
 
-<!-- 1. HERO SLIDESHOW SECTION -->
-<section id="home" class="min-h-[calc(100vh-65px)] flex flex-col justify-between relative overflow-hidden border-b border-purple-500/20 px-6 lg:px-16 py-12 transition-colors duration-300">
+<!-- 1. GRAND CINEMATIC HERO SLIDESHOW SECTION (Overview + All 6 Services) -->
+<section id="home" class="min-h-[calc(100vh-65px)] flex flex-col justify-between relative overflow-hidden border-b border-purple-500/20 px-6 sm:px-10 lg:px-16 py-12 transition-colors duration-300">
 
+  <!-- Full-Bleed Vibrant Slides Container (7 Slides) -->
   <div id="hero-slider" class="absolute inset-0 -ml-0 md:-ml-72 z-0 pointer-events-none overflow-hidden">
+
+    <!-- Slide 0: Main Brand Overview -->
     <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80'" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80'" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80'" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80'" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
+    <!-- Slide 1: Service 01 - Sea Freight -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'" alt="Ocean Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80'" alt="Ocean Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'" alt="Sea Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80'" alt="Sea Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
+    <!-- Slide 2: Service 02 - Air Freight -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80'" alt="Air Cargo" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80'" alt="Air Cargo Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80'" alt="Air Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80'" alt="Air Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
+    <!-- Slide 3: Service 03 - Land Transport -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80'" alt="Road Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80'" alt="Road Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80'" alt="Land Transport" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80'" alt="Land Transport Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
+    <!-- Slide 4: Service 04 - Warehousing (NEW) -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&q=80'" alt="Port Operations" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80'" alt="Port Operations Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero5.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&q=80'" alt="Warehousing & Storage" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h5.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80'" alt="Warehousing Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
+
+    <!-- Slide 5: Service 05 - Export & Import (NEW) -->
+    <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+      <img src="{{ url_for('static', filename='images/hero6.png') }}" onerror="this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=80'" alt="Export & Import" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h6.png') }}" onerror="this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80'" alt="Export & Import Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
+    </div>
+
+    <!-- Slide 6: Service 06 - Customs Clearance -->
+    <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+      <img src="{{ url_for('static', filename='images/hero4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=1600&q=80'" alt="Customs Clearance" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=900&q=80'" alt="Customs Clearance Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
+    </div>
+
   </div>
 
-  <div class="relative z-10 max-w-3xl space-y-6 my-auto w-full md:pl-8">
-    <div id="slide-content-0" class="slide-content space-y-5">
-      <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> GLA GOLDEN MEMBER • KUWAIT &amp; GLOBAL TRADE
+  <!-- Clean, Bold Left-Aligned Hero Copy (7 Slides) -->
+  <div class="relative z-10 max-w-3xl space-y-6 my-auto w-full md:pl-6">
+
+    <!-- Slide 0 -->
+    <div id="slide-content-0" class="slide-content space-y-6">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> GLA GOLDEN MEMBER • KUWAIT &amp; GLOBAL FREIGHT
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
-        Moving Global Trade <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Without Limits.</span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Moving Global Trade <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Without Limits.</span>
       </h1>
-      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Reliable freight forwarding and customs clearance solutions for businesses in Kuwait — Sea, Air, Land Transport, Warehousing, Export/Import and Customs Clearance handled as one coordinated service.
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Sea Freight, Air Cargo, Land Transport, Warehousing, Export/Import &amp; Customs Clearance in Kuwait — one coordinated partner for your cargo.
       </p>
-      <div class="flex flex-wrap gap-3 pt-1">
-        <a href="#quote" class="btn-3d bg-gradient-to-r from-purple-600 to-purple-500 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-xl">Get a Quotation Today &rarr;</a>
-        <a href="#services" class="glass text-[#130B24] dark:text-white font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl hover:border-purple-500 transition">Explore 6 Services</a>
-      </div>
     </div>
 
-    <div id="slide-content-1" class="slide-content space-y-5 hidden">
-      <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
+    <!-- Slide 1: Service 01 -->
+    <div id="slide-content-1" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 01 • SEA FREIGHT (FCL &amp; LCL)
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
-        Economical Ocean <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Shipping Corridors.</span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Economical Ocean <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Freight Corridors.</span>
       </h1>
-      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        FCL and LCL container shipping for regular, heavy and bulky cargo, building materials, retail stock, machinery and consumer goods.
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Full container (FCL) and consolidated (LCL) ocean shipping for regular, heavy, and bulky cargo into Kuwait.
       </p>
     </div>
 
-    <div id="slide-content-2" class="slide-content space-y-5 hidden">
-      <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
+    <!-- Slide 2: Service 02 -->
+    <div id="slide-content-2" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 02 • TIME-CRITICAL AIR FREIGHT
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
-        Fast Express <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Air Cargo.</span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Fast Express <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Air Cargo.</span>
       </h1>
-      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Rapid express and standard air cargo for urgent samples, spare parts, high-value goods and time-sensitive orders.
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Priority air freight for urgent samples, spare parts, and high-value commercial shipments with door delivery.
       </p>
     </div>
 
-    <div id="slide-content-3" class="slide-content space-y-5 hidden">
-      <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
+    <!-- Slide 3: Service 03 -->
+    <div id="slide-content-3" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 03 • KUWAIT &amp; GCC LAND TRANSPORT
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
-        Reliable Road <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Freight Logistics.</span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Reliable Road <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Freight Logistics.</span>
       </h1>
-      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Local delivery in Kuwait and cross-border GCC road freight with Part Truckloads (PTL), Full Truckloads (FTL) and container haulage.
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Local Kuwait delivery and cross-border GCC road transport with Part Truckloads (PTL) &amp; Full Truckloads (FTL).
       </p>
     </div>
 
-    <div id="slide-content-4" class="slide-content space-y-5 hidden">
-      <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
+    <!-- Slide 4: Service 04 - Warehousing (NEW) -->
+    <div id="slide-content-4" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 04 • SAFE STORAGE &amp; HANDLING
+      </span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Protected Cargo <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Warehousing.</span>
+      </h1>
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Short and long-term storage with accurate inventory records, container handling, and on-request lot delivery across Kuwait.
+      </p>
+    </div>
+
+    <!-- Slide 5: Service 05 - Export & Import (NEW) -->
+    <div id="slide-content-5" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 05 • FULL OR PART SERVICE
+      </span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        End-to-End <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Export &amp; Import.</span>
+      </h1>
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        One trusted partner for goods entering or leaving Kuwait — choose Full Service, Freight &amp; DO, or Clearance Only.
+      </p>
+    </div>
+
+    <!-- Slide 6: Service 06 - Customs Clearance -->
+    <div id="slide-content-6" class="slide-content space-y-6 hidden">
+      <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 06 • BAYAN &amp; DELIVERY ORDER
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
-        Seamless Port <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Customs Clearance.</span>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.05] drop-shadow-sm">
+        Seamless Port <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-500">Customs Clearance.</span>
       </h1>
-      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Pre-arrival document checks, Bayan customs declarations, duty calculation, DO release, and PAI / EPA approvals guidance.
+      <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-xl leading-relaxed">
+        Pre-arrival document review, Bayan declaration, duty calculation, PAI/EPA guidance, and fast DO release.
       </p>
     </div>
+
+    <!-- 2 Clean Grand Action Buttons -->
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <a href="#quote" class="cta-shimmer btn-3d bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-600 text-white font-black text-xs sm:text-sm px-7 py-3.5 rounded-xl tracking-wide uppercase">
+        Request a Quotation &rarr;
+      </a>
+      <a href="#services" class="glass bg-white/70 dark:bg-[#130B24]/80 text-[#130B24] dark:text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl border border-purple-500/30 hover:border-purple-500 transition">
+        Explore Services
+      </a>
+    </div>
+
   </div>
 
+  <!-- BOTTOM CENTER SLIDE CONTROLS (7 Dots) -->
   <div class="relative z-20 mt-8 mb-2 mx-auto flex items-center gap-3 glass px-4 py-2 rounded-2xl shadow-xl w-fit">
-    <button onclick="prevSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">&larr;</button>
+    <button onclick="prevSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
+      &larr;
+    </button>
     <div id="slide-dots" class="flex items-center gap-1.5 px-1">
       <span onclick="goToSlide(0)" class="w-6 h-2 rounded-full bg-purple-600 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(2)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(3)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(4)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
+      <span onclick="goToSlide(5)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
+      <span onclick="goToSlide(6)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
     </div>
-    <button onclick="nextSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">&rarr;</button>
+    <button onclick="nextSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
+      &rarr;
+    </button>
   </div>
-</section>
 
-<!-- METRICS & STATS GRID -->
-<section class="py-8 bg-white/80 dark:bg-[#090510] border-b border-purple-500/20 transition-colors duration-300 px-6 lg:px-16">
-  <div class="max-w-7xl mx-auto">
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
-        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🚢</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white">140+</div>
-        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">Ports Connected</div>
-      </div>
-      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
-        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">📦</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white">12K+</div>
-        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">TEU Moved / Year</div>
-      </div>
-      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
-        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🛡️</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white">99.4%</div>
-        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">On-Time Delivery</div>
-      </div>
-      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
-        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🎧</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white">24/7</div>
-        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">Support Team</div>
-      </div>
-      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-purple-700 dark:text-purple-400 text-[10px] font-extrabold uppercase tracking-wider">GLA Network</span>
-            <div class="text-lg font-black text-[#130B24] dark:text-white">Golden</div>
-          </div>
-          <span class="text-purple-600 dark:text-purple-400 text-base">★</span>
-        </div>
-        <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-1 font-extrabold">Global Logistics Alliance</div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- 2. SIX COORDINATED SERVICES (Compact Screen Fit + Images + Explore Modal) -->
