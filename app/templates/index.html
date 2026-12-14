@@ -2,6 +2,73 @@
 {% block title %}Future Solutions | Global Logistics & Supply Chain Excellence{% endblock %}
 {% block content %}
 
+<style>
+  /* keep cards clear of the floating social dock */
+  @media (min-width: 640px) and (max-width: 1535px) { main > section:not(#home) { padding-right: 5.5rem; } }
+
+  /* ---------- Hero ---------- */
+  .hero-slide img { transform: scale(1); transition: transform 7s ease-out; }
+  .hero-slide.is-active img { transform: scale(1.09); }
+  .slide-content:not(.hidden) > * { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+  .slide-content:not(.hidden) > h1 { animation-delay: .12s; }
+  .slide-content:not(.hidden) > p { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  #slide-dots span { position: relative; overflow: hidden; }
+  #slide-dots span.on { width: 2.5rem; background: rgba(147,51,234,.3); }
+  #slide-dots span.on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#7E22CE,#E879F9);
+    transform-origin: left; animation: fill 5s linear forwards; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ---------- Moving ticker ---------- */
+  .ticker { overflow: hidden; background: linear-gradient(90deg,#3B0764,#6B21A8,#3B0764); }
+  .ticker-track { display: flex; width: max-content; animation: tick 30s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-track span { padding: .8rem 1.4rem; white-space: nowrap; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---------- Cards ---------- */
+  .lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .lift:hover { transform: translateY(-6px); border-color: #A855F7; box-shadow: 0 22px 40px -18px rgba(126,34,206,.55); }
+  .shine { position: relative; overflow: hidden; }
+  .shine::after { content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; pointer-events: none;
+    background: linear-gradient(110deg, transparent, rgba(216,180,254,.28), transparent); transform: skewX(-18deg); transition: left .7s ease; }
+  .shine:hover::after { left: 130%; }
+
+  .stagger { opacity: 0; transform: translateY(24px); }
+  .stagger.show { animation: rise .6s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--delay); opacity: 1; transform: none; }
+
+  /* ---------- Workflow ---------- */
+  .step { position: relative; overflow: hidden; }
+  .step::before { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%;
+    background: linear-gradient(90deg,#7E22CE,#E879F9,#FCD34D); transform: scaleX(.18); transform-origin: left; transition: transform .45s ease; }
+  .step:hover::before { transform: scaleX(1); }
+  .step > span:first-child { width: 2.25rem; height: 2.25rem; border-radius: .8rem; background: linear-gradient(135deg,#7E22CE,#C084FC); box-shadow: 0 8px 18px -6px #A855F7; }
+  .step > i { position: absolute; right: .25rem; bottom: -.8rem; font: 900 4.5rem/1 'Outfit', sans-serif; font-style: normal; color: rgba(168,85,247,.09); }
+
+  /* ---------- Forms ---------- */
+  #quote input, #quote select, #quote textarea, #contact input, #contact textarea, #tracking input { transition: border-color .2s, box-shadow .2s; }
+  #quote input:focus, #quote select:focus, #quote textarea:focus, #contact input:focus, #contact textarea:focus, #tracking input:focus {
+    outline: none; border-color: #A855F7; box-shadow: 0 0 0 4px rgba(168,85,247,.18); }
+  .doc { cursor: pointer; display: flex; gap: .6rem; align-items: center; transition: all .25s ease; }
+  .doc:hover { border-color: #A855F7; transform: translateX(4px); }
+  .doc input { width: 1rem; height: 1rem; accent-color: #9333EA; flex-shrink: 0; }
+  .doc:has(input:checked) { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.55); }
+
+  /* ---------- Tracking radar ---------- */
+  .radar { position: relative; width: 74px; height: 74px; margin: 0 auto; border-radius: 50%; border: 1px solid rgba(168,85,247,.45);
+    background: radial-gradient(circle, rgba(168,85,247,.2), transparent 70%); }
+  .radar::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(rgba(168,85,247,.65), transparent 30%); animation: sweep 2.4s linear infinite; }
+  .radar::after { content: '📦'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.5rem; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  #tracking-result-container > * { animation: rise .5s ease both; }
+
+  /* ---------- Modal ---------- */
+  #serviceDetailModal.flex > div { animation: pop .4s cubic-bezier(.34,1.4,.64,1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+</style>
+
+
 <!-- 1. GRAND CINEMATIC HERO SLIDESHOW SECTION (Overview + All 6 Services) -->
 <section id="home" class="min-h-[calc(100vh-65px)] flex flex-col justify-between relative overflow-hidden border-b border-purple-500/20 px-6 sm:px-10 lg:px-16 py-12 transition-colors duration-300">
 
@@ -10,57 +77,57 @@
 
     <!-- Slide 0: Main Brand Overview -->
     <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80'" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80'" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80'" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80'" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
     <!-- Slide 1: Service 01 - Sea Freight -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'" alt="Sea Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80'" alt="Sea Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero1.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'" alt="Sea Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h1.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80'" alt="Sea Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
     <!-- Slide 2: Service 02 - Air Freight -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80'" alt="Air Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80'" alt="Air Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero2.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80'" alt="Air Freight" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h2.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80'" alt="Air Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
     <!-- Slide 3: Service 03 - Land Transport -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80'" alt="Land Transport" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80'" alt="Land Transport Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero3.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80'" alt="Land Transport" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h3.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80'" alt="Land Transport Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
-    <!-- Slide 4: Service 04 - Warehousing (NEW) -->
+    <!-- Slide 4: Service 04 - Warehousing -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero5.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&q=80'" alt="Warehousing & Storage" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h5.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80'" alt="Warehousing Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero5.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&q=80'" alt="Warehousing & Storage" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h5.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80'" alt="Warehousing Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
-    <!-- Slide 5: Service 05 - Export & Import (NEW) -->
+    <!-- Slide 5: Service 05 - Export & Import -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero6.png') }}" onerror="this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=80'" alt="Export & Import" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h6.png') }}" onerror="this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80'" alt="Export & Import Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero6.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=80'" alt="Export & Import" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h6.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80'" alt="Export & Import Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
     <!-- Slide 6: Service 06 - Customs Clearance -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=1600&q=80'" alt="Customs Clearance" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
-      <img src="{{ url_for('static', filename='images/h4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=900&q=80'" alt="Customs Clearance Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 dark:to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero4.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=1600&q=80'" alt="Customs Clearance" class="hidden sm:block w-full h-full object-cover object-center brightness-105 contrast-105">
+      <img src="{{ url_for('static', filename='images/h4.png') }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=900&q=80'" alt="Customs Clearance Mobile" class="block sm:hidden w-full h-full object-cover object-center brightness-105">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F7F5FA]/90 via-[#F7F5FA]/35 to-transparent dark:from-[#090510]/90 dark:via-[#090510]/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#F7F5FA]/60 via-transparent to-purple-900/10 dark:from-[#090510]/75 dark:via-transparent dark:to-purple-950/30"></div>
     </div>
 
@@ -121,7 +188,7 @@
       </p>
     </div>
 
-    <!-- Slide 4: Service 04 - Warehousing (NEW) -->
+    <!-- Slide 4: Service 04 - Warehousing -->
     <div id="slide-content-4" class="slide-content space-y-6 hidden">
       <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 04 • SAFE STORAGE &amp; HANDLING
@@ -134,7 +201,7 @@
       </p>
     </div>
 
-    <!-- Slide 5: Service 05 - Export & Import (NEW) -->
+    <!-- Slide 5: Service 05 - Export & Import -->
     <div id="slide-content-5" class="slide-content space-y-6 hidden">
       <span class="inline-flex items-center gap-2 bg-white/75 dark:bg-[#130B24]/80 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md shadow-sm">
         <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 05 • FULL OR PART SERVICE
@@ -172,9 +239,16 @@
 
   </div>
 
+  <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl w-full mt-8 md:ml-6">
+      <div class="glass lift rounded-2xl px-4 py-3"><strong class="block font-display text-xl sm:text-2xl font-black text-purple-700 dark:text-purple-300" data-count="6">6</strong><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Coordinated services</span></div>
+      <div class="glass lift rounded-2xl px-4 py-3"><strong class="block font-display text-xl sm:text-2xl font-black text-purple-700 dark:text-purple-300" data-count="7">7</strong><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Step workflow</span></div>
+      <div class="glass lift rounded-2xl px-4 py-3"><strong class="block font-display text-xl sm:text-2xl font-black text-purple-700 dark:text-purple-300" data-count="3">3</strong><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Sea · Air · Land</span></div>
+      <div class="glass lift rounded-2xl px-4 py-3"><strong class="block font-display text-xl sm:text-2xl font-black text-purple-700 dark:text-purple-300">GLA</strong><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Golden Member</span></div>
+  </div>
+
   <!-- BOTTOM CENTER SLIDE CONTROLS (7 Dots) -->
   <div class="relative z-20 mt-8 mb-2 mx-auto flex items-center gap-3 glass px-4 py-2 rounded-2xl shadow-xl w-fit">
-    <button onclick="prevSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
+    <button onclick="prevSlide(); resetTimer()" aria-label="Previous slide" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
       &larr;
     </button>
     <div id="slide-dots" class="flex items-center gap-1.5 px-1">
@@ -186,12 +260,16 @@
       <span onclick="goToSlide(5)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(6)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
     </div>
-    <button onclick="nextSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
+    <button onclick="nextSlide(); resetTimer()" aria-label="Next slide" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
       &rarr;
     </button>
   </div>
 
 </section>
+
+<div class="ticker text-purple-50 text-xs font-black uppercase tracking-[0.2em]" aria-hidden="true">
+  <div class="ticker-track"><span>✦ Sea Freight</span><span>✦ Air Freight</span><span>✦ Land Transport</span><span>✦ Warehousing</span><span>✦ Export &amp; Import</span><span>✦ Customs Clearance</span><span>✦ Kuwait &amp; GCC</span><span>✦ Sea Freight</span><span>✦ Air Freight</span><span>✦ Land Transport</span><span>✦ Warehousing</span><span>✦ Export &amp; Import</span><span>✦ Customs Clearance</span><span>✦ Kuwait &amp; GCC</span></div>
+</div>
 
 <!-- 2. SIX COORDINATED SERVICES (Compact Screen Fit + Images + Explore Modal) -->
 <section id="services" class="py-10 px-4 sm:px-6 lg:px-12 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
@@ -279,32 +357,32 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">1</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">1</span><i aria-hidden="true">1</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">You tell us what you ship, from where and when.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">2</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">2</span><i aria-hidden="true">2</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We get rates and send a clear, itemised quotation.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">3</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">3</span><i aria-hidden="true">3</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">You confirm and we place the booking with our agent.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">4</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">4</span><i aria-hidden="true">4</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">Your cargo is loaded. We track it and keep you updated.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">5</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">5</span><i aria-hidden="true">5</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We receive the arrival notice and release the Delivery Order.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">6</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">6</span><i aria-hidden="true">6</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We prepare the declaration, calculate duties and clear the cargo.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
-                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">7</span>
+            <div class="step lift p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">7</span><i aria-hidden="true">7</i>
                 <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We deliver to your door and follow up to confirm all went well.</p>
             </div>
             <a href="#quote" class="p-4 rounded-2xl bg-gradient-to-br from-purple-700 to-purple-500 text-white shadow-lg flex flex-col justify-center hover:brightness-105 transition">
@@ -314,23 +392,23 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-xs font-black text-[#130B24] dark:text-white block">Personal attention</strong>
                 <span class="text-[11px] text-slate-600 dark:text-slate-300">Dedicated shipment contact.</span>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-xs font-black text-[#130B24] dark:text-white block">Fast responses</strong>
                 <span class="text-[11px] text-slate-600 dark:text-slate-300">Prompt answers &amp; updates.</span>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-xs font-black text-[#130B24] dark:text-white block">Transparent pricing</strong>
                 <span class="text-[11px] text-slate-600 dark:text-slate-300">Clear, itemised quotations.</span>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-xs font-black text-[#130B24] dark:text-white block">End-to-end service</strong>
                 <span class="text-[11px] text-slate-600 dark:text-slate-300">Freight, clearance, road &amp; storage.</span>
             </div>
-            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-xs font-black text-[#130B24] dark:text-white block">Global agent network</strong>
                 <span class="text-[11px] text-slate-600 dark:text-slate-300">Trusted GLA partners.</span>
             </div>
@@ -342,6 +420,7 @@
 <section id="tracking" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
     <div class="max-w-4xl mx-auto w-full space-y-6 my-auto">
         <div class="text-center space-y-2">
+            <div class="radar mb-4" aria-hidden="true"></div>
             <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest bg-purple-500/10 px-3.5 py-1 rounded-full border border-purple-500/20">Live Tracking Centre</span>
             <h2 class="text-3xl sm:text-4xl font-black text-[#130B24] dark:text-white">Know where your shipment is.</h2>
             <p class="text-slate-800 dark:text-slate-300 text-sm font-semibold">Search a shipment reference or HBL/BL number to view its live operational status.</p>
@@ -373,6 +452,10 @@ async function handleTracking(event) {
             body: 'tracking_number=' + encodeURIComponent(trackingNum)
         });
         const data = await response.json();
+        const esc = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        for (const key in data) {
+            if (typeof data[key] === 'string') data[key] = data[key].replace(/[&<>"']/g, c => esc[c]);
+        }
 
         if (data.success) {
             container.innerHTML = `
@@ -517,12 +600,16 @@ async function handleTracking(event) {
             <div class="lg:col-span-5 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-xl space-y-4">
                 <h3 class="text-lg font-black text-[#130B24] dark:text-white">Common Documents Checklist</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">Essential paperwork for smooth Kuwait customs declaration (Bayan) &amp; clearance:</p>
+                <div>
+                    <div class="flex justify-between text-[11px] font-black text-purple-700 dark:text-purple-300 mb-1"><span>Tick the documents you have ready</span><span id="doc-count">0 / 5</span></div>
+                    <div class="h-2 rounded-full bg-purple-500/15 overflow-hidden"><div id="doc-bar" class="h-full w-0 bg-gradient-to-r from-purple-600 to-emerald-400 transition-all duration-500"></div></div>
+                </div>
                 <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Commercial invoice and packing list</li>
-                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Bill of lading (sea) or air waybill (air)</li>
-                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Certificate of origin, where required</li>
-                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Approvals such as PAI and EPA, where applicable</li>
-                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Import authorisation and company documents</li>
+                    <li><label class="doc p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15"><input type="checkbox" class="doc-check"><span>Commercial invoice and packing list</span></label></li>
+                    <li><label class="doc p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15"><input type="checkbox" class="doc-check"><span>Bill of lading (sea) or air waybill (air)</span></label></li>
+                    <li><label class="doc p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15"><input type="checkbox" class="doc-check"><span>Certificate of origin, where required</span></label></li>
+                    <li><label class="doc p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15"><input type="checkbox" class="doc-check"><span>Approvals such as PAI and EPA, where applicable</span></label></li>
+                    <li><label class="doc p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15"><input type="checkbox" class="doc-check"><span>Import authorisation and company documents</span></label></li>
                 </ul>
             </div>
         </div>
@@ -538,35 +625,35 @@ async function handleTracking(event) {
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">PAI</strong>
                 <span class="text-slate-700 dark:text-slate-300">Public Authority for Industry</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">DO</strong>
                 <span class="text-slate-700 dark:text-slate-300">Delivery Order, the document that releases cargo to you</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">FCL / LCL</strong>
                 <span class="text-slate-700 dark:text-slate-300">Full container load / Less than container load</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">GCC</strong>
                 <span class="text-slate-700 dark:text-slate-300">Gulf Cooperation Council</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">EPA</strong>
                 <span class="text-slate-700 dark:text-slate-300">Environment Public Authority</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">Bayan</strong>
                 <span class="text-slate-700 dark:text-slate-300">Kuwait customs declaration</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">PTL / FTL</strong>
                 <span class="text-slate-700 dark:text-slate-300">Part truckload / Full truckload</span>
             </div>
-            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+            <div class="lift shine p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
                 <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">Incoterms</strong>
                 <span class="text-slate-700 dark:text-slate-300">Trade terms such as EXW, FOB and CIF that set who pays for what</span>
             </div>
@@ -590,7 +677,7 @@ async function handleTracking(event) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
+            <div class="lift shine bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">01</span>
                 <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Mission</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
@@ -598,7 +685,7 @@ async function handleTracking(event) {
                 </p>
             </div>
 
-            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
+            <div class="lift shine bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">02</span>
                 <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Vision</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
@@ -606,7 +693,7 @@ async function handleTracking(event) {
                 </p>
             </div>
 
-            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
+            <div class="lift shine bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">03</span>
                 <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Values</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
@@ -633,18 +720,18 @@ async function handleTracking(event) {
                 </p>
 
                 <div class="space-y-3 pt-2">
-                    <div class="flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
+                    <div class="lift flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
                         <span class="text-purple-700 dark:text-purple-400 text-lg">📍</span>
                         <div>
                             <strong class="block text-[#130B24] dark:text-white text-xs font-black">Head Office — Kuwait</strong>
-                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Kuwait, Hawally, Tunis Street, Block 008, Floor 8, Office 21 • Tel: +965 922 00 132 / +965 922 00 134</span>
+                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Kuwait, Hawally, Tunis Street, Block 008, Floor 8, Office 21 • Tel: <a href="tel:+96592200132" class="underline decoration-purple-400/50 hover:text-purple-600">+965 922 00 132</a> / <a href="tel:+96592200134" class="underline decoration-purple-400/50 hover:text-purple-600">+965 922 00 134</a></span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
+                    <div class="lift flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
                         <span class="text-purple-700 dark:text-purple-400 text-lg">📧</span>
                         <div>
                             <strong class="block text-[#130B24] dark:text-white text-xs font-black">Email &amp; Website</strong>
-                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">contact@future-solutions.net • info@future-solutions.net • www.future-solutions.net</span>
+                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium"><a href="mailto:contact@future-solutions.net" class="underline decoration-purple-400/50 hover:text-purple-600">contact@future-solutions.net</a> • <a href="mailto:info@future-solutions.net" class="underline decoration-purple-400/50 hover:text-purple-600">info@future-solutions.net</a> • www.future-solutions.net</span>
                         </div>
                     </div>
                 </div>
@@ -689,9 +776,10 @@ async function handleTracking(event) {
         contents.forEach((content, i) => {
             content.classList.toggle('hidden', i !== index);
         });
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
         dots.forEach((dot, i) => {
             dot.className = i === index
-                ? 'w-6 h-2 rounded-full bg-purple-600 cursor-pointer transition-all'
+                ? 'on h-2 rounded-full cursor-pointer transition-all'
                 : 'w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all';
         });
         currentSlide = index;
@@ -784,7 +872,7 @@ async function handleTracking(event) {
             title: 'Warehousing',
             quoteLabel: 'Warehousing & Storage',
             tagline: 'SAFE STORAGE AND CAREFUL HANDLING',
-            img: "{{ url_for('static', filename='images/hero4.png') }}",
+            img: "{{ url_for('static', filename='images/hero5.png') }}",
             fallbackImg: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
             shortDesc: 'Safe short and long-term storage with inventory records and delivery on request.',
             overview: 'Our warehousing keeps your cargo protected until it is ready to move on. Use it for a short period between arrival and delivery, or for longer-term storage, and we keep clear records of what comes in and goes out.',
@@ -809,7 +897,7 @@ async function handleTracking(event) {
             title: 'Export & Import',
             quoteLabel: 'Export & Import (Full / Part)',
             tagline: 'THE FULL JOURNEY FOR GOODS ENTERING OR LEAVING KUWAIT',
-            img: "{{ url_for('static', filename='images/hero.png') }}",
+            img: "{{ url_for('static', filename='images/hero6.png') }}",
             fallbackImg: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80',
             shortDesc: 'The full journey for goods entering or leaving Kuwait, as full or part service.',
             overview: 'We manage the whole process for goods coming into or going out of Kuwait. For imports, we work with our overseas agents to get rates, book the shipment, follow it to Kuwait and arrange delivery. For exports, we help with booking, documents and coordination with the agent at the destination.',
@@ -834,7 +922,7 @@ async function handleTracking(event) {
             title: 'Customs Clearance',
             quoteLabel: 'Customs Clearance',
             tagline: 'ACCURATE PAPERWORK FOR SMOOTHER CLEARANCE',
-            img: "{{ url_for('static', filename='images/hero3.png') }}",
+            img: "{{ url_for('static', filename='images/hero4.png') }}",
             fallbackImg: 'https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=900&q=80',
             shortDesc: 'Accurate paperwork, duty calculation and release of your Delivery Order.',
             overview: 'Correct documents and accurate duty calculation help your cargo clear without delay or extra cost. Our clearance team understands Kuwait customs procedures and handles the paperwork for you, or supports you if you prefer to clear the cargo yourself.',
@@ -860,10 +948,12 @@ async function handleTracking(event) {
         const grid = document.getElementById('services-compact-grid');
         if (!grid) return;
         grid.innerHTML = SERVICES_FULL_DATA.map((s, idx) => `
-            <div class="group bg-white/95 dark:bg-[#130B24] border border-purple-500/20 hover:border-purple-500 rounded-xl overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between transition-all">
+            <div class="group lift shine bg-white/95 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
                 <div>
-                    <div class="h-24 w-full overflow-hidden relative bg-purple-950/20">
-                        <img src="${s.img}" onerror="this.src='${s.fallbackImg}'" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="h-40 w-full overflow-hidden relative bg-gradient-to-br from-purple-900 to-purple-600">
+                        <img src="${s.img}" onerror="this.onerror=null;this.src='${s.fallbackImg}'" loading="lazy" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#130B24]/80 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-2 right-2 w-10 h-10 rounded-xl bg-white/90 text-xl flex items-center justify-center shadow-lg group-hover:-rotate-12 group-hover:scale-110 transition-transform">${['🚢','✈️','🚚','🏬','🌍','🛃'][idx]}</span>
                         <span class="absolute top-2 left-2 bg-[#130B24]/85 text-purple-300 text-[10px] font-mono font-black px-2 py-0.5 rounded-md border border-purple-400/30">
                             ${s.code}
                         </span>
@@ -895,7 +985,7 @@ async function handleTracking(event) {
         document.getElementById('modalServiceTagline').textContent = s.tagline;
         const imgEl = document.getElementById('modalServiceImg');
         imgEl.src = s.img;
-        imgEl.onerror = () => { imgEl.src = s.fallbackImg; };
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = s.fallbackImg; };
         imgEl.alt = s.title;
 
         document.getElementById('modalServiceOverview').textContent = s.overview;
@@ -956,8 +1046,53 @@ async function handleTracking(event) {
 
     document.addEventListener('DOMContentLoaded', () => {
         renderCompactServicesGrid();
+        showSlide(0);
         startTimer();
+
+        // Swipe on phones
+        const hero = document.getElementById('home');
+        let startX = null;
+        hero.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        hero.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) { dx < 0 ? nextSlide() : prevSlide(); resetTimer(); }
+        }, { passive: true });
+
+        // Cards appear one after another while scrolling
+        const seen = new IntersectionObserver(entries => {
+            entries.filter(e => e.isIntersecting).forEach((entry, i) => {
+                const el = entry.target;
+                el.style.setProperty('--delay', (i * 0.08) + 's');
+                el.classList.add('show');
+                seen.unobserve(el);
+                el.addEventListener('animationend', () => el.classList.remove('stagger', 'show'), { once: true });
+            });
+        });
+        document.querySelectorAll('#services-compact-grid > div, #workflow .grid > *, #glossary .grid > div, #about .grid > div')
+            .forEach(el => { el.classList.add('stagger'); seen.observe(el); });
+
+        // Hero numbers count up
+        document.querySelectorAll('[data-count]').forEach(el => {
+            const end = Number(el.dataset.count);
+            let n = 0;
+            el.textContent = n;
+            const timer = setInterval(() => { el.textContent = ++n; if (n >= end) clearInterval(timer); }, 180);
+        });
+
+        // Document checklist progress
+        const checks = document.querySelectorAll('.doc-check');
+        checks.forEach(box => box.addEventListener('change', () => {
+            const done = document.querySelectorAll('.doc-check:checked').length;
+            document.getElementById('doc-count').textContent = `${done} / ${checks.length}`;
+            document.getElementById('doc-bar').style.width = (done / checks.length * 100) + '%';
+        }));
+
+        // Esc closes the service popup
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') hideServiceModal(); });
     });
 </script>
 
 {% endblock %}
+```[cite: 3]
+
+*(Note: Mee `app/static/images/` folder lo `hero.png`, `hero1.png`–`hero6.png` lekapoyina, `onerror` fallback valla online logistics images automatic ga load avthayi; local files pettukunte avi first load avthayi.)*
