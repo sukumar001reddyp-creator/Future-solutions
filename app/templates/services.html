@@ -1,59 +1,49 @@
 {% extends "base.html" %}
-{% block title %}Our Services | Future Solutions{% endblock %}
+{% block title %}Six Coordinated Services | Future Solutions{% endblock %}
 {% block content %}
-<div class="bg-[#F0F6FC] dark:bg-[#0B192C] text-[#0B192C] dark:text-slate-100 py-20 lg:py-32 min-h-[85vh] transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span class="bg-blue-600/10 dark:bg-cyan-500/10 border border-blue-500/30 dark:border-cyan-400/30 text-blue-700 dark:text-cyan-300 font-semibold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                Our Capabilities
-            </span>
-            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0B192C] dark:text-white">
-                Global Transport & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-cyan-400 dark:to-blue-500">Logistics Services.</span>
-            </h1>
-            <p class="text-slate-700 dark:text-slate-300 text-base">
-                End-to-end supply chain execution designed for speed, security, and absolute cost-efficiency across international trade corridors.
-            </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <a href="{{ url_for('service_detail', service_slug='ocean-freight') }}" class="group bg-white dark:bg-[#07111E] border border-blue-100 dark:border-blue-900 rounded-2xl overflow-hidden hover:border-blue-400 dark:hover:border-cyan-400 transition-all shadow-md">
-                <div class="h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80" alt="Ocean Freight" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-8">
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-mono uppercase tracking-widest font-bold block mb-2">Sea — FCL / LCL</span>
-                    <h3 class="text-2xl font-extrabold text-[#0B192C] dark:text-white mb-3">Ocean Freight</h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">FCL and LCL shipping solutions operating across major global maritime corridors with trusted carrier partnerships.</p>
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">Learn More &rarr;</span>
-                </div>
-            </a>
-
-            <a href="{{ url_for('service_detail', service_slug='air-cargo') }}" class="group bg-white dark:bg-[#07111E] border border-blue-100 dark:border-blue-900 rounded-2xl overflow-hidden hover:border-blue-400 dark:hover:border-cyan-400 transition-all shadow-md">
-                <div class="h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Air Cargo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-8">
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-mono uppercase tracking-widest font-bold block mb-2">Air — Express</span>
-                    <h3 class="text-2xl font-extrabold text-[#0B192C] dark:text-white mb-3">Air Cargo Logistics</h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">Time-critical express air freight services ensuring rapid and safe global delivery for urgent commercial shipments.</p>
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">Learn More &rarr;</span>
-                </div>
-            </a>
-
-            <a href="{{ url_for('service_detail', service_slug='customs-clearance') }}" class="group bg-white dark:bg-[#07111E] border border-blue-100 dark:border-blue-900 rounded-2xl overflow-hidden hover:border-blue-400 dark:hover:border-cyan-400 transition-all shadow-md">
-                <div class="h-56 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Customs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-8">
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-mono uppercase tracking-widest font-bold block mb-2">Compliance</span>
-                    <h3 class="text-2xl font-extrabold text-[#0B192C] dark:text-white mb-3">Customs Clearance</h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">Expert documentation, tariff consulting, and fast regulatory compliance handling to clear your cargo through international ports.</p>
-                    <span class="text-blue-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2">Learn More &rarr;</span>
-                </div>
-            </a>
-        </div>
-
+<section class="py-16 px-6 lg:px-16 max-w-7xl mx-auto w-full space-y-10">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+            Six Services, One Coordinated Team
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-[#130B24] dark:text-white tracking-tight">
+            Everything Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Cargo Needs.</span>
+        </h1>
+        <p class="text-slate-700 dark:text-slate-300 text-sm font-semibold">
+            Proud Golden Member of Global Logistics Alliance (GLA) — trusted overseas agents at both ends of the journey.
+        </p>
     </div>
-</div>
+
+    {% set services_cards = [
+        ('SERVICE 01', 'Sea Freight', 'ocean-freight', 'Economical ocean shipping, FCL and LCL, for regular, heavy and bulky cargo.', 'Regular imports, heavy or bulky cargo, building materials, retail stock, machinery and consumer goods.'),
+        ('SERVICE 02', 'Air Freight', 'air-cargo', 'Fast, secure air cargo for urgent, light and high-value goods.', 'Urgent samples, spare parts, high-value goods and time-sensitive orders.'),
+        ('SERVICE 03', 'Land Transport', 'road-transport', 'Road delivery within Kuwait and cross-border across the GCC, part and full truckloads.', 'Delivery to your warehouse, shop or site, and moving goods between GCC countries.'),
+        ('SERVICE 04', 'Warehousing', 'warehousing', 'Safe short and long-term storage with inventory records and delivery on request.', 'Importers who need space after arrival, and businesses receiving bulk cargo for smaller-lot delivery.'),
+        ('SERVICE 05', 'Export & Import', 'export-import', 'The full journey for goods entering or leaving Kuwait, as full or part service.', 'Importers and exporters who want one partner for the whole journey.'),
+        ('SERVICE 06', 'Customs Clearance', 'customs-clearance', 'Accurate paperwork, duty calculation and release of your Delivery Order.', 'Importers and exporters who want their paperwork checked and handled correctly.')
+    ] %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for num, title, slug, desc, best in services_cards %}
+        <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md flex flex-col justify-between hover:border-purple-500 transition-all">
+            <div>
+                <span class="text-purple-700 dark:text-purple-400 text-xs font-mono uppercase tracking-widest font-black block mb-1">{{ num }}</span>
+                <h2 class="text-2xl font-black text-[#130B24] dark:text-white mb-2">{{ title }}</h2>
+                <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed mb-4">{{ desc }}</p>
+            </div>
+            <div class="space-y-4">
+                <div class="p-3 rounded-xl bg-purple-500/5 border border-purple-500/15 text-[11px] text-slate-700 dark:text-slate-300">
+                    <strong class="text-purple-700 dark:text-purple-300">Best for:</strong> {{ best }}
+                </div>
+                <div class="flex items-center justify-between">
+                    <a href="{{ url_for('service_detail', service_slug=slug) }}" class="text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider">Full Details &rarr;</a>
+                    <a href="{{ url_for('quote') }}" class="btn-3d text-xs font-bold bg-gradient-to-r from-purple-600 to-purple-500 text-white px-4 py-2 rounded-xl">Get Quote</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
 {% endblock %}

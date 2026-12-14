@@ -1,84 +1,77 @@
 {% extends "base.html" %}
-{% block title %}{{ service.title }} | Future Solutions{% endblock %}
+{% block title %}{{ service.title if service else 'Service Details' }} | Future Solutions{% endblock %}
 {% block content %}
-<div class="grain bg-ink text-bone font-sans antialiased py-24 lg:py-36 min-h-[85vh] flex items-center">
-    <div class="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 w-full">
-        
-        <!-- Back Link with Hash Support -->
-        <div class="mb-10">
-            <a href="{{ url_for('index') }}#services" class="font-mono text-xs uppercase tracking-[0.25em] text-gold hover:text-gold-hover inline-flex items-center gap-2">&larr; Back to Services</a>
+
+<section class="py-16 px-6 lg:px-16 max-w-7xl mx-auto w-full space-y-10">
+    <div>
+        <a href="{{ url_for('services') }}" class="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-400 hover:underline">
+            &larr; Back to All Six Services
+        </a>
+        <div class="mt-4 space-y-2">
+            <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full">
+                {{ service.code }}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black text-[#130B24] dark:text-white mt-2">{{ service.title }}</h1>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-400">{{ service.tagline }}</p>
         </div>
-
-        <!-- Side-by-Side Layout Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <!-- Left Side: Featured Image with Luxury Glow & Grain -->
-            <div class="lg:col-span-6 relative group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-gold to-amber-500 rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-                <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl h-80 sm:h-[450px] bg-navy">
-                    
-                    {% set title_lower = service.title | lower %}
-                    
-                    {% if 'ocean' in title_lower or 'sea' in title_lower %}
-                        <!-- Desktop Ocean Freight -->
-                        <img src="{{ url_for('static', filename='images/hero1.png') }}" alt="{{ service.title }}" class="hidden sm:block w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                        <!-- Mobile Ocean Freight -->
-                        <img src="{{ url_for('static', filename='images/h1.png') }}" alt="{{ service.title }}" class="block sm:hidden w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                    
-                    {% elif 'air' in title_lower or 'cargo' in title_lower %}
-                        <!-- Desktop Air Cargo -->
-                        <img src="{{ url_for('static', filename='images/hero2.png') }}" alt="{{ service.title }}" class="hidden sm:block w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                        <!-- Mobile Air Cargo -->
-                        <img src="{{ url_for('static', filename='images/h2.png') }}" alt="{{ service.title }}" class="block sm:hidden w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                    
-                    {% elif 'road' in title_lower or 'transport' in title_lower or 'trucking' in title_lower %}
-                        <!-- Desktop Road Transport -->
-                        <img src="{{ url_for('static', filename='images/hero3.png') }}" alt="{{ service.title }}" class="hidden sm:block w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                        <!-- Mobile Road Transport -->
-                        <img src="{{ url_for('static', filename='images/h3.png') }}" alt="{{ service.title }}" class="block sm:hidden w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-
-                    {% elif 'customs' in title_lower or 'clearance' in title_lower %}
-                        <!-- Desktop Customs Clearance -->
-                        <img src="{{ url_for('static', filename='images/hero4.png') }}" alt="{{ service.title }}" class="hidden sm:block w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                        <!-- Mobile Customs Clearance -->
-                        <img src="{{ url_for('static', filename='images/h4.png') }}" alt="{{ service.title }}" class="block sm:hidden w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                    
-                    {% else %}
-                        <!-- Fallback to service.image or default -->
-                        <img src="{{ service.image if service.image else url_for('static', filename='images/hero.png') }}" alt="{{ service.title }}" class="hidden sm:block w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                        <img src="{{ url_for('static', filename='images/h.png') }}" alt="{{ service.title }}" class="block sm:hidden w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 opacity-90">
-                    {% endif %}
-
-                </div>
-            </div>
-
-            <!-- Right Side: Content & CTA with Original Luxury Typography -->
-            <div class="lg:col-span-6 space-y-6">
-                <span class="inline-flex items-center gap-2 border border-gold/30 bg-gold/5 text-gold font-mono text-[11px] uppercase tracking-[0.3em] px-4 py-1.5 rounded-full">
-                    Enterprise Service
-                </span>
-                
-                <h1 class="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-bone tracking-tight leading-tight">
-                    {{ service.title }}
-                </h1>
-                
-                <p class="text-gold-light text-base sm:text-lg font-medium">
-                    {{ service.subtitle }}
-                </p>
-
-                <p class="text-steel text-base leading-relaxed">
-                    {{ service.description }}
-                </p>
-
-                <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                    <a href="{{ url_for('quote') }}" class="btn-gold bg-gold hover:bg-gold-hover text-ink font-bold px-8 py-4 rounded-xl transition-all shadow-[0_0_35px_-8px_rgba(212,175,55,.45)] flex items-center justify-center gap-2 tracking-wide">
-                        Request a Quote for This Service &rarr;
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
     </div>
-</div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-8">
+            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
+                <p class="text-slate-800 dark:text-slate-200 text-sm sm:text-base font-medium leading-relaxed">
+                    {{ service.overview }}
+                </p>
+
+                <div>
+                    <h2 class="text-lg font-black text-[#130B24] dark:text-white mb-3">What We Offer</h2>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        {% for item in service.offers %}
+                        <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ {{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-lg font-black text-[#130B24] dark:text-white mb-3">How It Works</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {% for step in service.steps %}
+                        <div class="p-4 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/20">
+                            <span class="text-purple-700 dark:text-purple-400 font-mono text-sm font-black block mb-1">{{ step.num }}</span>
+                            <h3 class="text-sm font-black text-[#130B24] dark:text-white mb-1">{{ step.name }}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{{ step.desc }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6">
+            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/25 rounded-2xl p-6 shadow-md">
+                <span class="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-400 block mb-1">Best For</span>
+                <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">{{ service.best_for }}</p>
+            </div>
+
+            <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md space-y-3">
+                <h3 class="text-sm font-black uppercase tracking-wider text-[#130B24] dark:text-white border-b border-purple-500/15 pb-2">Quick Specifications</h3>
+                {% for label, val in service.specs %}
+                <div class="text-xs">
+                    <span class="text-purple-700 dark:text-purple-400 font-black uppercase block">{{ label }}</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">{{ val }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-700 to-purple-500 text-white rounded-2xl p-6 shadow-xl space-y-3">
+                <h3 class="text-lg font-black">Ready to ship? Request a quotation.</h3>
+                <p class="text-xs text-purple-100">Tel: +965 922 00 132 • contact@future-solutions.net</p>
+                <a href="{{ url_for('quote') }}" class="block text-center bg-white text-purple-900 font-black text-xs uppercase tracking-wider py-3 rounded-xl shadow hover:bg-purple-50 transition">
+                    Get a Quotation Today &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
 {% endblock %}

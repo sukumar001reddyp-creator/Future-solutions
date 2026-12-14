@@ -3,118 +3,108 @@
 {% block content %}
 
 <!-- 1. HERO SLIDESHOW SECTION -->
-<section id="home" class="min-h-[calc(100vh-65px)] flex flex-col justify-between relative overflow-hidden border-b border-purple-500/20 dark:border-purple-500/20 px-6 lg:px-16 py-12 transition-colors duration-300">
-  
-  <!-- Slides Container -->
+<section id="home" class="min-h-[calc(100vh-65px)] flex flex-col justify-between relative overflow-hidden border-b border-purple-500/20 px-6 lg:px-16 py-12 transition-colors duration-300">
+
   <div id="hero-slider" class="absolute inset-0 -ml-0 md:-ml-72 z-0 pointer-events-none overflow-hidden">
-    
-    <!-- Slide 1 -->
     <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h.png') }}" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/60 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80'" alt="Global Logistics Background" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
+      <img src="{{ url_for('static', filename='images/h.png') }}" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80'" alt="Global Logistics Mobile" class="block sm:hidden w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
     </div>
 
-    <!-- Slide 2 -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero1.png') }}" alt="Ocean Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h1.png') }}" alt="Ocean Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/60 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80'" alt="Ocean Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
+      <img src="{{ url_for('static', filename='images/h1.png') }}" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80'" alt="Ocean Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
     </div>
 
-    <!-- Slide 3 -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero2.png') }}" alt="Air Cargo" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h2.png') }}" alt="Air Cargo Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/60 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80'" alt="Air Cargo" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
+      <img src="{{ url_for('static', filename='images/h2.png') }}" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80'" alt="Air Cargo Mobile" class="block sm:hidden w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
     </div>
 
-    <!-- Slide 4 -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero3.png') }}" alt="Road Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h3.png') }}" alt="Road Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/60 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80'" alt="Road Freight" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
+      <img src="{{ url_for('static', filename='images/h3.png') }}" onerror="this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80'" alt="Road Freight Mobile" class="block sm:hidden w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
     </div>
 
-    <!-- Slide 5 -->
     <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
-      <img src="{{ url_for('static', filename='images/hero4.png') }}" alt="Port Operations" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
-      <img src="{{ url_for('static', filename='images/h4.png') }}" alt="Port Operations Mobile" class="block sm:hidden w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/60 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
+      <img src="{{ url_for('static', filename='images/hero4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&q=80'" alt="Port Operations" class="hidden sm:block w-full h-full object-cover object-center opacity-90 dark:opacity-70">
+      <img src="{{ url_for('static', filename='images/h4.png') }}" onerror="this.src='https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80'" alt="Port Operations Mobile" class="block sm:hidden w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#F7F5FA]/95 via-[#F7F5FA]/65 dark:from-[#090510]/95 dark:via-[#090510]/80 to-transparent"></div>
     </div>
-
   </div>
 
-  <!-- Dynamic Content for Each Slide -->
   <div class="relative z-10 max-w-3xl space-y-6 my-auto w-full md:pl-8">
-    
-    <div id="slide-content-0" class="slide-content space-y-6">
+    <div id="slide-content-0" class="slide-content space-y-5">
       <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> GLOBAL FREIGHT FOR A BRIGHTER TOMORROW
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> GLA GOLDEN MEMBER • KUWAIT &amp; GLOBAL TRADE
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.08] drop-shadow-md">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
         Moving Global Trade <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Without Limits.</span>
       </h1>
       <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Ocean Freight, Air Cargo, Customs Clearance, Project Logistics, Warehousing and Door-to-Door Solutions — built for businesses that move the world.
+        Reliable freight forwarding and customs clearance solutions for businesses in Kuwait — Sea, Air, Land Transport, Warehousing, Export/Import and Customs Clearance handled as one coordinated service.
       </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="#quote" class="btn-3d bg-gradient-to-r from-purple-600 to-purple-500 text-white font-black text-xs sm:text-sm px-6 py-3 rounded-xl">Get a Quotation Today &rarr;</a>
+        <a href="#services" class="glass text-[#130B24] dark:text-white font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl hover:border-purple-500 transition">Explore 6 Services</a>
+      </div>
     </div>
 
-    <div id="slide-content-1" class="slide-content space-y-6 hidden">
+    <div id="slide-content-1" class="slide-content space-y-5 hidden">
       <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> GLOBAL MARITIME EXCELLENCE
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 01 • SEA FREIGHT (FCL &amp; LCL)
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.08] drop-shadow-md">
-        Advanced Ocean <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Freight Corridors.</span>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
+        Economical Ocean <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Shipping Corridors.</span>
       </h1>
       <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        FCL and LCL container shipping solutions operating across major global maritime routes with trusted carrier partnerships.
+        FCL and LCL container shipping for regular, heavy and bulky cargo, building materials, retail stock, machinery and consumer goods.
       </p>
     </div>
 
-    <div id="slide-content-2" class="slide-content space-y-6 hidden">
+    <div id="slide-content-2" class="slide-content space-y-5 hidden">
       <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> TIME-CRITICAL AIR FREIGHT
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 02 • TIME-CRITICAL AIR FREIGHT
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.08] drop-shadow-md">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
         Fast Express <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Air Cargo.</span>
       </h1>
       <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Rapid worldwide delivery services ensuring urgent commercial shipments arrive securely and on schedule.
+        Rapid express and standard air cargo for urgent samples, spare parts, high-value goods and time-sensitive orders.
       </p>
     </div>
 
-    <div id="slide-content-3" class="slide-content space-y-6 hidden">
+    <div id="slide-content-3" class="slide-content space-y-5 hidden">
       <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> MULTI-MODAL HIGHWAY TRANSPORT
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 03 • KUWAIT &amp; GCC LAND TRANSPORT
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.08] drop-shadow-md">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
         Reliable Road <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Freight Logistics.</span>
       </h1>
       <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Comprehensive trucking and overland transport networks connecting ports directly to your warehouses.
+        Local delivery in Kuwait and cross-border GCC road freight with Part Truckloads (PTL), Full Truckloads (FTL) and container haulage.
       </p>
     </div>
 
-    <div id="slide-content-4" class="slide-content space-y-6 hidden">
+    <div id="slide-content-4" class="slide-content space-y-5 hidden">
       <span class="inline-flex items-center gap-2 bg-purple-600/15 dark:bg-purple-400/15 border border-purple-500/40 px-4 py-1.5 rounded-full text-purple-900 dark:text-purple-200 text-xs font-extrabold uppercase tracking-widest backdrop-blur-md">
-        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> PORT CUSTOMS & CONTROL
+        <span class="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-400 animate-ping"></span> SERVICE 06 • BAYAN &amp; DELIVERY ORDER
       </span>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.08] drop-shadow-md">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#130B24] dark:text-white tracking-tight leading-[1.06] drop-shadow-md">
         Seamless Port <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-500 to-indigo-400">Customs Clearance.</span>
       </h1>
       <p class="text-slate-900 dark:text-slate-100 text-base sm:text-lg font-bold max-w-2xl drop-shadow">
-        Expert regulatory documentation and inspection services ensuring fast, hassle-free clearance at international docks.
+        Pre-arrival document checks, Bayan customs declarations, duty calculation, DO release, and PAI / EPA approvals guidance.
       </p>
     </div>
-
   </div>
 
-  <!-- BOTTOM CENTER SLIDE CONTROLS -->
   <div class="relative z-20 mt-8 mb-2 mx-auto flex items-center gap-3 glass px-4 py-2 rounded-2xl shadow-xl w-fit">
-    <button onclick="prevSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
-      &larr;
-    </button>
+    <button onclick="prevSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">&larr;</button>
     <div id="slide-dots" class="flex items-center gap-1.5 px-1">
       <span onclick="goToSlide(0)" class="w-6 h-2 rounded-full bg-purple-600 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
@@ -122,145 +112,208 @@
       <span onclick="goToSlide(3)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
       <span onclick="goToSlide(4)" class="w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all"></span>
     </div>
-    <button onclick="nextSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">
-      &rarr;
-    </button>
+    <button onclick="nextSlide()" class="w-8 h-8 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center hover:bg-purple-700 transition-all shadow-md text-xs cursor-pointer">&rarr;</button>
   </div>
-
 </section>
 
-<!-- ============ METRICS & STATS GRID ============ -->
-<section class="py-10 bg-white/80 dark:bg-[#090510] border-b border-purple-500/20 transition-colors duration-300 px-6 lg:px-16">
+<!-- METRICS & STATS GRID -->
+<section class="py-8 bg-white/80 dark:bg-[#090510] border-b border-purple-500/20 transition-colors duration-300 px-6 lg:px-16">
   <div class="max-w-7xl mx-auto">
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
-      <div class="p-5 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm">
-        <div class="text-purple-700 dark:text-purple-400 text-xl mb-2">🚢</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white mb-1">140+</div>
-        <div class="text-xs text-slate-800 dark:text-slate-300 uppercase tracking-wider font-extrabold">Ports Connected</div>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
+        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🚢</div>
+        <div class="text-2xl font-black text-[#130B24] dark:text-white">140+</div>
+        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">Ports Connected</div>
       </div>
-      <div class="p-5 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm">
-        <div class="text-purple-700 dark:text-purple-400 text-xl mb-2">📦</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white mb-1">12K+</div>
-        <div class="text-xs text-slate-800 dark:text-slate-300 uppercase tracking-wider font-extrabold">TEU Moved / Year</div>
+      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
+        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">📦</div>
+        <div class="text-2xl font-black text-[#130B24] dark:text-white">12K+</div>
+        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">TEU Moved / Year</div>
       </div>
-      <div class="p-5 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm">
-        <div class="text-purple-700 dark:text-purple-400 text-xl mb-2">🛡️</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white mb-1">99.4%</div>
-        <div class="text-xs text-slate-800 dark:text-slate-300 uppercase tracking-wider font-extrabold">On-Time Delivery</div>
+      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
+        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🛡️</div>
+        <div class="text-2xl font-black text-[#130B24] dark:text-white">99.4%</div>
+        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">On-Time Delivery</div>
       </div>
-      <div class="p-5 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm">
-        <div class="text-purple-700 dark:text-purple-400 text-xl mb-2">🎧</div>
-        <div class="text-2xl font-black text-[#130B24] dark:text-white mb-1">24/7</div>
-        <div class="text-xs text-slate-800 dark:text-slate-300 uppercase tracking-wider font-extrabold">Support Team</div>
+      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition">
+        <div class="text-purple-700 dark:text-purple-400 text-lg mb-1">🎧</div>
+        <div class="text-2xl font-black text-[#130B24] dark:text-white">24/7</div>
+        <div class="text-[11px] text-slate-700 dark:text-slate-300 uppercase tracking-wider font-extrabold">Support Team</div>
       </div>
-      <div class="p-5 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm flex flex-col justify-between">
+      <div class="p-4 bg-[#F7F5FA] dark:bg-[#130B24] border border-purple-500/20 rounded-2xl shadow-sm hover:-translate-y-0.5 transition flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-wider">Experience</span>
-            <div class="text-xl font-black text-[#130B24] dark:text-white mt-0.5">6+ Years</div>
+            <span class="text-purple-700 dark:text-purple-400 text-[10px] font-extrabold uppercase tracking-wider">GLA Network</span>
+            <div class="text-lg font-black text-[#130B24] dark:text-white">Golden</div>
           </div>
-          <div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-950 border border-purple-300 flex items-center justify-center text-purple-700 text-xs">⭐</div>
+          <span class="text-purple-600 dark:text-purple-400 text-base">★</span>
         </div>
-        <div class="text-[10px] text-slate-800 dark:text-slate-300 mt-1 font-extrabold">Global Trust</div>
+        <div class="text-[10px] text-slate-700 dark:text-slate-300 mt-1 font-extrabold">Global Logistics Alliance</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. SERVICES SECTION (Ocean, Air, Road & Customs) -->
-<section id="services" class="min-h-[calc(100vh-65px)] py-16 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
-    <div class="max-w-7xl mx-auto w-full my-auto">
-        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                Our Core Capabilities
-            </span>
-            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#130B24] dark:text-white">
-                Global Transport & <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Logistics Services.</span>
-            </h2>
-            <p class="text-slate-800 dark:text-slate-200 text-sm font-semibold">
-                End-to-end supply chain execution designed for speed, security, and absolute cost-efficiency across international trade corridors.
+<!-- 2. SIX COORDINATED SERVICES (Compact Screen Fit + Images + Explore Modal) -->
+<section id="services" class="py-10 px-4 sm:px-6 lg:px-12 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
+    <div class="max-w-7xl mx-auto w-full space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+                <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
+                    Six Services, One Coordinated Team • GLA Golden Member
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#130B24] dark:text-white tracking-tight mt-1.5">
+                    Everything Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Cargo Needs.</span>
+                </h2>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                Click <strong class="text-purple-700 dark:text-purple-400">Explore</strong> on any card to inspect offers, steps &amp; specs.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Ocean Freight -->
-            <a href="{{ url_for('service_detail', service_slug='ocean-freight') }}" class="group bg-white dark:bg-[#130B24] border border-purple-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col justify-between hover:border-purple-500 transition-all">
-                <div class="h-36 overflow-hidden">
-                    <img src="{{ url_for('static', filename='images/hero1.png') }}" alt="Ocean Freight" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-5">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-mono uppercase tracking-widest font-black block mb-1">Sea — FCL / LCL</span>
-                    <h3 class="text-lg font-black text-[#130B24] dark:text-white mb-2">Ocean Freight</h3>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">Global maritime shipping solutions with trusted carriers across major trade routes.</p>
-                </div>
-                <div class="p-5 pt-0">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1">Explore &rarr;</span>
-                </div>
-            </a>
+        <div id="services-compact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-            <!-- Air Cargo -->
-            <a href="{{ url_for('service_detail', service_slug='air-cargo') }}" class="group bg-white dark:bg-[#130B24] border border-purple-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col justify-between hover:border-purple-500 transition-all">
-                <div class="h-36 overflow-hidden">
-                    <img src="{{ url_for('static', filename='images/hero2.png') }}" alt="Air Cargo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-5">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-mono uppercase tracking-widest font-black block mb-1">Air — Express</span>
-                    <h3 class="text-lg font-black text-[#130B24] dark:text-white mb-2">Air Cargo Logistics</h3>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">Time-critical express air freight services for rapid worldwide commercial delivery.</p>
-                </div>
-                <div class="p-5 pt-0">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1">Explore &rarr;</span>
-                </div>
-            </a>
-
-            <!-- Road Transport -->
-            <a href="{{ url_for('service_detail', service_slug='road-transport') }}" class="group bg-white dark:bg-[#130B24] border border-purple-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col justify-between hover:border-purple-500 transition-all">
-                <div class="h-36 overflow-hidden">
-                    <img src="{{ url_for('static', filename='images/hero3.png') }}" alt="Road Transport" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-5">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-mono uppercase tracking-widest font-black block mb-1">Road — Trucking</span>
-                    <h3 class="text-lg font-black text-[#130B24] dark:text-white mb-2">Road Freight</h3>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">Comprehensive trucking networks connecting ports directly to destination warehouses.</p>
-                </div>
-                <div class="p-5 pt-0">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1">Explore &rarr;</span>
-                </div>
-            </a>
-
-            <!-- Customs Clearance -->
-            <a href="{{ url_for('service_detail', service_slug='customs-clearance') }}" class="group bg-white dark:bg-[#130B24] border border-purple-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col justify-between hover:border-purple-500 transition-all">
-                <div class="h-36 overflow-hidden">
-                    <img src="{{ url_for('static', filename='images/hero4.png') }}" alt="Customs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                </div>
-                <div class="p-5">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-mono uppercase tracking-widest font-black block mb-1">Compliance</span>
-                    <h3 class="text-lg font-black text-[#130B24] dark:text-white mb-2">Customs Clearance</h3>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">Expert regulatory documentation and fast port compliance handling.</p>
-                </div>
-                <div class="p-5 pt-0">
-                    <span class="text-purple-700 dark:text-purple-400 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1">Explore &rarr;</span>
-                </div>
-            </a>
+        <div class="bg-white/85 dark:bg-[#130B24] border border-purple-500/20 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] shadow-sm">
+            <span class="font-black text-[#130B24] dark:text-white">Not sure where to start?</span>
+            <div class="flex flex-wrap gap-x-2.5 gap-y-1 text-slate-700 dark:text-slate-300 font-medium">
+                <span><strong class="text-purple-700 dark:text-purple-400">Sea:</strong> Regular/Bulk/FCL/LCL</span> •
+                <span><strong class="text-purple-700 dark:text-purple-400">Air:</strong> Urgent/High-value</span> •
+                <span><strong class="text-purple-700 dark:text-purple-400">Land:</strong> Kuwait &amp; GCC</span> •
+                <span><strong class="text-purple-700 dark:text-purple-400">Warehouse:</strong> Storage &amp; lots</span> •
+                <span><strong class="text-purple-700 dark:text-purple-400">Ex/Im:</strong> Whole journey</span> •
+                <span><strong class="text-purple-700 dark:text-purple-400">Customs:</strong> Bayan &amp; DO</span>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 3. TRACKING SECTION -->
-<section id="tracking" class="min-h-[calc(100vh-65px)] py-16 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center bg-white/40 dark:bg-[#090510]/40 transition-colors duration-300">
-    <div class="max-w-4xl mx-auto w-full space-y-8 my-auto">
-        <div class="text-center space-y-3">
+<!-- SERVICE EXPLORE MODAL -->
+<div id="serviceDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="closeServiceModal(event)">
+    <div class="bg-white dark:bg-[#130B24] border border-purple-500/30 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-6 space-y-5 relative" onclick="event.stopPropagation()">
+        <div class="flex items-start justify-between gap-4 border-b border-purple-500/15 pb-4">
+            <div>
+                <span id="modalServiceCode" class="text-[11px] font-mono font-black uppercase tracking-widest text-purple-700 dark:text-purple-400"></span>
+                <h3 id="modalServiceTitle" class="text-2xl font-black text-[#130B24] dark:text-white mt-0.5"></h3>
+                <p id="modalServiceTagline" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+            <button type="button" onclick="hideServiceModal()" class="w-8 h-8 rounded-xl bg-purple-500/10 hover:bg-purple-600 hover:text-white text-purple-700 dark:text-purple-300 font-black flex items-center justify-center transition cursor-pointer">✕</button>
+        </div>
+
+        <img id="modalServiceImg" src="" alt="" class="w-full h-40 object-cover rounded-xl border border-purple-500/20">
+        <p id="modalServiceOverview" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium"></p>
+
+        <div>
+            <h4 class="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-400 mb-2">What We Offer</h4>
+            <ul id="modalServiceOffers" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200"></ul>
+        </div>
+
+        <div>
+            <h4 class="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-400 mb-2">How It Works</h4>
+            <div id="modalServiceSteps" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/20 text-xs">
+            <strong class="text-purple-700 dark:text-purple-400">Best For:</strong>
+            <span id="modalServiceBestFor" class="text-slate-700 dark:text-slate-200 font-semibold"></span>
+        </div>
+
+        <div id="modalServiceSpecs" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-500/15">
+            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">+965 922 00 132 • contact@future-solutions.net</span>
+            <a id="modalQuoteBtn" href="#quote" onclick="hideServiceModal()" class="btn-3d bg-gradient-to-r from-purple-600 to-purple-400 text-white font-black text-xs px-5 py-2.5 rounded-xl">
+                Get a Quotation &rarr;
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 3. OUR 7-STEP WORKFLOW & WHY CHOOSE US -->
+<section id="workflow" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 bg-white/40 dark:bg-[#090510]/40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+                <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest bg-purple-500/10 px-3.5 py-1 rounded-full border border-purple-500/20">Our Process • From Enquiry to Delivery</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-[#130B24] dark:text-white mt-2">Our 7-Step Workflow</h2>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold">Accurate documents, clear updates and a single point of contact.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">1</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">You tell us what you ship, from where and when.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">2</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We get rates and send a clear, itemised quotation.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">3</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">You confirm and we place the booking with our agent.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">4</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">Your cargo is loaded. We track it and keep you updated.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">5</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We receive the arrival notice and release the Delivery Order.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">6</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We prepare the declaration, calculate duties and clear the cargo.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-[#130B24] border border-purple-500/20 shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-black inline-flex items-center justify-center mb-2">7</span>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">We deliver to your door and follow up to confirm all went well.</p>
+            </div>
+            <a href="#quote" class="p-4 rounded-2xl bg-gradient-to-br from-purple-700 to-purple-500 text-white shadow-lg flex flex-col justify-center hover:brightness-105 transition">
+                <span class="text-[10px] uppercase tracking-widest font-black text-purple-100 mb-1">Start Step 01</span>
+                <span class="text-base font-black">Request a Quotation &rarr;</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-xs font-black text-[#130B24] dark:text-white block">Personal attention</strong>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">Dedicated shipment contact.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-xs font-black text-[#130B24] dark:text-white block">Fast responses</strong>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">Prompt answers &amp; updates.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-xs font-black text-[#130B24] dark:text-white block">Transparent pricing</strong>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">Clear, itemised quotations.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-xs font-black text-[#130B24] dark:text-white block">End-to-end service</strong>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">Freight, clearance, road &amp; storage.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-xs font-black text-[#130B24] dark:text-white block">Global agent network</strong>
+                <span class="text-[11px] text-slate-600 dark:text-slate-300">Trusted GLA partners.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. TRACKING SECTION -->
+<section id="tracking" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
+    <div class="max-w-4xl mx-auto w-full space-y-6 my-auto">
+        <div class="text-center space-y-2">
             <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest bg-purple-500/10 px-3.5 py-1 rounded-full border border-purple-500/20">Live Tracking Centre</span>
             <h2 class="text-3xl sm:text-4xl font-black text-[#130B24] dark:text-white">Know where your shipment is.</h2>
             <p class="text-slate-800 dark:text-slate-300 text-sm font-semibold">Search a shipment reference or HBL/BL number to view its live operational status.</p>
         </div>
-        
-        <form id="tracking-form" onsubmit="handleTracking(event)" class="bg-white dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-3">
+
+        <form id="tracking-form" onsubmit="handleTracking(event)" class="bg-white dark:bg-[#130B24] border border-purple-500/20 p-3.5 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-3">
             <input type="text" id="tracking_input" required placeholder="Shipment reference or HBL number" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-bold text-[#130B24] dark:text-white focus:outline-none">
-            <button type="submit" class="bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black px-8 py-3 rounded-xl text-sm transition-all shadow-md whitespace-nowrap cursor-pointer">Track now &rarr;</button>
+            <button type="submit" class="btn-3d bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black px-8 py-3 rounded-xl text-sm whitespace-nowrap cursor-pointer">Track now &rarr;</button>
         </form>
 
-        <div id="tracking-result-container" class="mt-8"></div>
+        <div id="tracking-result-container"></div>
     </div>
 </section>
 
@@ -269,7 +322,7 @@ async function handleTracking(event) {
     event.preventDefault();
     const trackingNum = document.getElementById('tracking_input').value.trim();
     const container = document.getElementById('tracking-result-container');
-    
+
     if (!trackingNum) return;
 
     container.innerHTML = `<div class="text-center py-6 text-sm text-purple-700 font-bold">Searching shipment records...</div>`;
@@ -354,85 +407,146 @@ async function handleTracking(event) {
 }
 </script>
 
-<!-- 4. GET A QUOTE SECTION -->
-<section id="quote" class="min-h-[calc(100vh-65px)] py-16 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center transition-colors duration-300">
-    <div class="max-w-3xl mx-auto w-full my-auto">
-        <div class="text-center mb-8 space-y-2">
-            <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest bg-purple-500/10 px-3.5 py-1 rounded-full border border-purple-500/20">Instant Quotation</span>
+<!-- 5. GET A QUOTE + COMMON DOCUMENTS CHECKLIST -->
+<section id="quote" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 bg-white/40 dark:bg-[#090510]/40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest bg-purple-500/10 px-3.5 py-1 rounded-full border border-purple-500/20">Get a Quotation Today • Simple Information. Smoother Clearance.</span>
             <h2 class="text-3xl font-black text-[#130B24] dark:text-white">Request a Freight Quote</h2>
-            <p class="text-slate-800 dark:text-slate-300 text-sm font-semibold">Fill out your cargo details below and our logistics experts will respond within 2 hours.</p>
+            <p class="text-slate-800 dark:text-slate-300 text-sm font-semibold">Share cargo details, route, service needed, and Incoterms — our team responds promptly.</p>
         </div>
-        <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 sm:p-8 shadow-xl">
-            <form action="{{ url_for('quote') }}" method="POST" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Full Name</label>
-                        <input type="text" name="full_name" required placeholder="John Doe" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Business Email</label>
-                        <input type="email" name="email" required placeholder="john@company.com" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Service Type</label>
-                        <select name="service_type" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
-                            <option>Ocean Freight (FCL / LCL)</option>
-                            <option>Air Cargo Logistics</option>
-                            <option>Road Transport / Trucking</option>
-                            <option>Customs Clearance</option>
-                            <option>Warehousing & Storage</option>
-                        </select>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <form action="{{ url_for('quote') }}" method="POST" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Full Name</label>
+                            <input type="text" name="full_name" required placeholder="John Doe" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Business Email</label>
+                            <input type="email" name="email" required placeholder="john@company.com" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Incoterms</label>
-                        <select name="incoterms" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
-                            <option>FOB (Free on Board)</option>
-                            <option>CIF (Cost, Insurance & Freight)</option>
-                            <option>EXW (Ex Works)</option>
-                            <option>DDP (Delivered Duty Paid)</option>
-                        </select>
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Pickup Location / Port</label>
-                        <input type="text" name="pickup" required placeholder="e.g. Dubai, UAE" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Service Type</label>
+                            <select id="quote-service-type" name="service_type" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                                <option>Ocean Freight (FCL / LCL)</option>
+                                <option>Air Cargo Logistics</option>
+                                <option>Road Transport / Trucking</option>
+                                <option>Warehousing &amp; Storage</option>
+                                <option>Export &amp; Import (Full / Part)</option>
+                                <option>Customs Clearance</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Incoterms</label>
+                            <select name="incoterms" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                                <option>EXW (Ex Works)</option>
+                                <option>FOB (Free on Board)</option>
+                                <option>CIF (Cost, Insurance &amp; Freight)</option>
+                                <option>DDP (Delivered Duty Paid)</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Destination Port</label>
-                        <input type="text" name="destination" required placeholder="e.g. Singapore" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Origin Country / City</label>
+                            <input type="text" name="pickup" required placeholder="e.g. Shanghai, China" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Destination in Kuwait / Port</label>
+                            <input type="text" name="destination" required placeholder="e.g. Shuwaikh / Hawally, Kuwait" class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-[#130B24] dark:text-white">
+                        </div>
                     </div>
-                </div>
 
-                <div>
-                    <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Cargo Description</label>
-                    <textarea name="description" rows="2" placeholder="Provide details about cargo type and weight..." class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2 text-sm font-bold text-[#130B24] dark:text-white"></textarea>
-                </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Cargo Details (Description, Weight, Dimensions, Quantity &amp; Supplier)</label>
+                        <textarea name="description" rows="2" placeholder="Cargo description, weight, dimensions/quantity, supplier details, clearance needed..." class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2 text-sm font-bold text-[#130B24] dark:text-white"></textarea>
+                    </div>
 
-                <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black py-3 rounded-xl shadow-lg shadow-purple-500/20 text-sm cursor-pointer">
-                    Submit Quotation Request &rarr;
-                </button>
-            </form>
+                    <button type="submit" class="btn-3d w-full bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black py-3 rounded-xl text-sm cursor-pointer">
+                        Submit Quotation Request &rarr;
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-5 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-xl space-y-4">
+                <h3 class="text-lg font-black text-[#130B24] dark:text-white">Common Documents Checklist</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">Essential paperwork for smooth Kuwait customs declaration (Bayan) &amp; clearance:</p>
+                <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Commercial invoice and packing list</li>
+                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Bill of lading (sea) or air waybill (air)</li>
+                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Certificate of origin, where required</li>
+                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Approvals such as PAI and EPA, where applicable</li>
+                    <li class="p-3 rounded-xl bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ Import authorisation and company documents</li>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 5. ABOUT US SECTION -->
-<section id="about" class="min-h-[calc(100vh-65px)] py-16 px-6 lg:px-16 border-b border-purple-500/20 flex flex-col justify-center bg-white/40 dark:bg-[#090510]/40 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto w-full my-auto space-y-8">
+<!-- 6. QUICK GLOSSARY -->
+<section id="glossary" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto space-y-6">
+        <div class="space-y-1">
+            <span class="text-purple-700 dark:text-purple-400 text-xs font-extrabold uppercase tracking-widest">Trade &amp; Customs Terms</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#130B24] dark:text-white">Quick Glossary</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">PAI</strong>
+                <span class="text-slate-700 dark:text-slate-300">Public Authority for Industry</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">DO</strong>
+                <span class="text-slate-700 dark:text-slate-300">Delivery Order, the document that releases cargo to you</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">FCL / LCL</strong>
+                <span class="text-slate-700 dark:text-slate-300">Full container load / Less than container load</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">GCC</strong>
+                <span class="text-slate-700 dark:text-slate-300">Gulf Cooperation Council</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">EPA</strong>
+                <span class="text-slate-700 dark:text-slate-300">Environment Public Authority</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">Bayan</strong>
+                <span class="text-slate-700 dark:text-slate-300">Kuwait customs declaration</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">PTL / FTL</strong>
+                <span class="text-slate-700 dark:text-slate-300">Part truckload / Full truckload</span>
+            </div>
+            <div class="p-4 rounded-xl bg-white/85 dark:bg-[#130B24] border border-purple-500/20">
+                <strong class="text-purple-700 dark:text-purple-400 font-black block mb-1">Incoterms</strong>
+                <span class="text-slate-700 dark:text-slate-300">Trade terms such as EXW, FOB and CIF that set who pays for what</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. ABOUT US SECTION -->
+<section id="about" class="py-14 px-6 lg:px-16 border-b border-purple-500/20 bg-white/40 dark:bg-[#090510]/40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto space-y-8">
         <div class="max-w-3xl space-y-3">
             <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                About Our Enterprise
+                About Future Solutions • Simple, Dependable Logistics for Kuwait
             </span>
             <h2 class="text-3xl sm:text-4xl font-black text-[#130B24] dark:text-white tracking-tight leading-tight">
-                Engineered for Global Trade & <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Logistics Excellence.</span>
+                Engineered for Global Trade &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Logistics Excellence.</span>
             </h2>
             <p class="text-slate-800 dark:text-slate-200 text-sm font-semibold leading-relaxed">
-                Future Solutions is a premier global freight forwarding and supply chain enterprise, connecting businesses across the Middle East, Asia, and international maritime corridors with speed, safety, and transparency.
+                Future Solutions is a Kuwait-based export, import and logistics company helping businesses move cargo into and out of Kuwait by sea, air and road — with customs clearance, storage and delivery as one coordinated service, backed by GLA Golden Membership and trusted overseas agents.
             </p>
         </div>
 
@@ -441,7 +555,7 @@ async function handleTracking(event) {
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">01</span>
                 <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Mission</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
-                    To simplify international trade by providing seamless, secure, and cost-effective logistics solutions backed by cutting-edge technology and dedicated industry experts.
+                    To simplify international trade and remove friction for our clients through accurate documents, clear updates and dependable service.
                 </p>
             </div>
 
@@ -449,49 +563,49 @@ async function handleTracking(event) {
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">02</span>
                 <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Vision</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
-                    To become the most trusted global logistics partner known for operational excellence, unwavering reliability, and world-class customer service standards.
+                    To be the most trusted and recommended logistics partner for businesses in Kuwait and the GCC.
                 </p>
             </div>
 
             <div class="bg-white/90 dark:bg-[#130B24] border border-purple-500/20 rounded-2xl p-6 shadow-md">
                 <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black block mb-2">03</span>
-                <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Global Network</h3>
+                <h3 class="text-xl font-black text-[#130B24] dark:text-white mb-2">Our Values</h3>
                 <p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-relaxed">
-                    Operating across key strategic hubs including Dubai, Singapore, and Shanghai, ensuring fast port clearances and robust multi-modal transport execution.
+                    <strong>Honesty</strong> in pricing &amp; information • <strong>Responsiveness</strong> to every request • <strong>Accountability</strong> for every shipment • <strong>Respect</strong> for every client.
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 6. CONTACT US SECTION -->
-<section id="contact" class="min-h-[calc(100vh-65px)] py-16 px-6 lg:px-16 flex flex-col justify-center transition-colors duration-300">
-    <div class="max-w-7xl mx-auto w-full my-auto">
+<!-- 8. CONTACT US SECTION -->
+<section id="contact" class="py-14 px-6 lg:px-16 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6 space-y-4">
                 <span class="bg-purple-600/10 dark:bg-purple-400/10 border border-purple-500/30 text-purple-800 dark:text-purple-300 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
-                    Get in Touch
+                    Let's Move Your Business Forward
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-[#130B24] dark:text-white tracking-tight leading-tight">
                     Let's Discuss Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-400">Supply Chain Needs.</span>
                 </h2>
                 <p class="text-slate-800 dark:text-slate-200 text-sm font-semibold leading-relaxed">
-                    Have questions about container shipping, air cargo rates, or customs compliance? Reach out to our global logistics team today.
+                    Reliable Logistics • Trusted Service • Global Connections. Thank you for choosing Future Solutions.
                 </p>
 
                 <div class="space-y-3 pt-2">
                     <div class="flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
                         <span class="text-purple-700 dark:text-purple-400 text-lg">📍</span>
                         <div>
-                            <strong class="block text-[#130B24] dark:text-white text-xs font-black">Global Headquarters</strong>
-                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Jebel Ali Free Zone, Dubai, UAE</span>
+                            <strong class="block text-[#130B24] dark:text-white text-xs font-black">Head Office — Kuwait</strong>
+                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Kuwait, Hawally, Tunis Street, Block 008, Floor 8, Office 21 • Tel: +965 922 00 132 / +965 922 00 134</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 bg-white/90 dark:bg-[#130B24] border border-purple-500/20 p-4 rounded-xl shadow-sm">
                         <span class="text-purple-700 dark:text-purple-400 text-lg">📧</span>
                         <div>
-                            <strong class="block text-[#130B24] dark:text-white text-xs font-black">Email Support</strong>
-                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">ops@futuresolutions-logistics.com</span>
+                            <strong class="block text-[#130B24] dark:text-white text-xs font-black">Email &amp; Website</strong>
+                            <span class="text-[11px] text-slate-700 dark:text-slate-300 font-medium">contact@future-solutions.net • info@future-solutions.net • www.future-solutions.net</span>
                         </div>
                     </div>
                 </div>
@@ -506,13 +620,13 @@ async function handleTracking(event) {
                     </div>
                     <div>
                         <label class="block text-[11px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Email Address</label>
-                        <input type="email" placeholder="john@company.com" required class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#130B24] dark:text-white">
+                        <input type="email" placeholder="contact@future-solutions.net" required class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#130B24] dark:text-white">
                     </div>
                     <div>
                         <label class="block text-[11px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1">Message</label>
                         <textarea rows="2" placeholder="How can we assist your logistics requirements?" required class="w-full bg-[#F7F5FA] dark:bg-[#090510] border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-[#130B24] dark:text-white"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black py-3 rounded-xl shadow-lg shadow-purple-500/20 text-xs cursor-pointer">
+                    <button type="submit" class="btn-3d w-full bg-gradient-to-r from-purple-600 to-purple-400 hover:from-purple-700 hover:to-purple-500 text-white font-black py-3 rounded-xl text-xs cursor-pointer">
                         Send Message &rarr;
                     </button>
                 </form>
@@ -521,7 +635,7 @@ async function handleTracking(event) {
     </div>
 </section>
 
-<!-- JavaScript for Slideshow -->
+<!-- SLIDESHOW, SERVICES GRID, EXPLORE MODAL & QUOTE HELPER -->
 <script>
     let currentSlide = 0;
     const slides = document.querySelectorAll('.hero-slide');
@@ -537,38 +651,274 @@ async function handleTracking(event) {
             content.classList.toggle('hidden', i !== index);
         });
         dots.forEach((dot, i) => {
-            dot.className = i === index 
-                ? 'w-6 h-2 rounded-full bg-purple-600 cursor-pointer transition-all' 
+            dot.className = i === index
+                ? 'w-6 h-2 rounded-full bg-purple-600 cursor-pointer transition-all'
                 : 'w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-700 cursor-pointer transition-all';
         });
         currentSlide = index;
     }
 
-    function nextSlide() {
-        let next = (currentSlide + 1) % slides.length;
-        showSlide(next);
+    function nextSlide() { showSlide((currentSlide + 1) % slides.length); }
+    function prevSlide() { showSlide((currentSlide - 1 + slides.length) % slides.length); }
+    function goToSlide(index) { showSlide(index); resetTimer(); }
+    function startTimer() { slideInterval = setInterval(nextSlide, 5000); }
+    function resetTimer() { clearInterval(slideInterval); startTimer(); }
+
+    const SERVICES_FULL_DATA = [
+        {
+            code: 'SERVICE 01',
+            title: 'Sea Freight',
+            quoteLabel: 'Ocean Freight (FCL / LCL)',
+            tagline: 'RELIABLE OCEAN SHIPPING FOR REGULAR AND BULK CARGO',
+            img: "{{ url_for('static', filename='images/hero1.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'Economical ocean shipping, FCL and LCL, for regular, heavy and bulky cargo.',
+            overview: 'Sea freight is the most economical way to move regular, heavy or bulky cargo. We book space through our overseas agent network, follow your shipment on its journey, and coordinate arrival, release and delivery to your door.',
+            offers: [
+                'Full container load (FCL) for larger volumes',
+                'Less than container load (LCL): pay only for space used',
+                'Door-to-door options from supplier to address',
+                'Booking via agents & vessel follow-up',
+                'Clear, itemised rates with no hidden charges',
+                'Help with documents and customs clearance'
+            ],
+            steps: [
+                { num: '01', name: 'Booking', desc: 'We get rates from agents and book on confirmation.' },
+                { num: '02', name: 'Tracking', desc: 'We follow the vessel and update you on key dates.' },
+                { num: '03', name: 'Arrival', desc: 'We release DO, clear customs and deliver.' }
+            ],
+            bestFor: 'Regular imports, heavy or bulky cargo, building materials, retail stock, machinery and consumer goods.',
+            specs: [['Speed', 'Slower, predictable'], ['Cost', 'Most economical'], ['Options', 'FCL & LCL']]
+        },
+        {
+            code: 'SERVICE 02',
+            title: 'Air Freight',
+            quoteLabel: 'Air Cargo Logistics',
+            tagline: 'FAST, SECURE AIR CARGO FOR URGENT GOODS',
+            img: "{{ url_for('static', filename='images/hero2.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'Fast, secure air cargo for urgent, light and high-value goods.',
+            overview: 'When time matters, air freight gets your goods moving fast. We handle imports and exports by air for urgent, high-value and time-sensitive cargo, and help you choose the right balance of speed and cost.',
+            offers: [
+                'Express and standard air cargo',
+                'Consolidated shipments for smaller loads',
+                'Coordination of airport handling',
+                'Shipping documents & customs clearance support',
+                'Delivery to your door after clearance',
+                'Clear status updates on your cargo'
+            ],
+            steps: [
+                { num: '01', name: 'Quotation', desc: 'Share weight, size & route for a clear quote.' },
+                { num: '02', name: 'Flight', desc: 'We book with agent and track your cargo.' },
+                { num: '03', name: 'Delivery', desc: 'Cleared and delivered to your address.' }
+            ],
+            bestFor: 'Urgent samples, spare parts, high-value goods and time-sensitive orders.',
+            specs: [['Speed', 'Fastest option'], ['Cost', 'Higher per kg'], ['Best For', 'Urgent / high-value']]
+        },
+        {
+            code: 'SERVICE 03',
+            title: 'Land Transport',
+            quoteLabel: 'Road Transport / Trucking',
+            tagline: 'ROAD TRANSPORT WITHIN KUWAIT AND THE GCC',
+            img: "{{ url_for('static', filename='images/hero3.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'Road delivery within Kuwait and cross-border across the GCC, PTL and FTL.',
+            overview: 'We arrange road transport within Kuwait and to neighbouring GCC countries through trusted transport partners. From a single delivery after clearance to cross-border truck movements, we plan the route and keep you informed until your cargo arrives.',
+            offers: [
+                'Local delivery in Kuwait after clearance',
+                'Cross-border road freight across the GCC',
+                'Container haulage',
+                'Part truckloads (PTL)',
+                'Full truckloads (FTL)',
+                'Coordination of loading and offloading'
+            ],
+            steps: [
+                { num: '01', name: 'Plan', desc: 'Confirm cargo details, route and delivery address.' },
+                { num: '02', name: 'Move', desc: 'Suitable truck arranged and trip followed.' },
+                { num: '03', name: 'Deliver', desc: 'Offloaded at site and delivery confirmed.' }
+            ],
+            bestFor: 'Delivery to your warehouse, shop or site, and moving goods between GCC countries.',
+            specs: [['Coverage', 'Kuwait & GCC'], ['Options', 'PTL & FTL'], ['Service', 'Door-to-door']]
+        },
+        {
+            code: 'SERVICE 04',
+            title: 'Warehousing',
+            quoteLabel: 'Warehousing & Storage',
+            tagline: 'SAFE STORAGE AND CAREFUL HANDLING',
+            img: "{{ url_for('static', filename='images/hero4.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'Safe short and long-term storage with inventory records and delivery on request.',
+            overview: 'Our warehousing keeps your cargo protected until it is ready to move on. Use it for a short period between arrival and delivery, or for longer-term storage, and we keep clear records of what comes in and goes out.',
+            offers: [
+                'Short-term and long-term storage',
+                'Container loading and unloading',
+                'Receiving and dispatch of cargo',
+                'Inventory records',
+                'Redistribution and delivery to customers',
+                'Careful handling of your goods'
+            ],
+            steps: [
+                { num: '01', name: 'Receive', desc: 'Receive and check cargo on arrival.' },
+                { num: '02', name: 'Store', desc: 'Stored safely with inventory records.' },
+                { num: '03', name: 'Release', desc: 'Released or delivered on your instruction.' }
+            ],
+            bestFor: 'Importers who need space after arrival, and businesses receiving bulk cargo for smaller-lot delivery.',
+            specs: [['Storage', 'Short & long term'], ['Records', 'Inventory kept'], ['Service', 'On-request dispatch']]
+        },
+        {
+            code: 'SERVICE 05',
+            title: 'Export & Import',
+            quoteLabel: 'Export & Import (Full / Part)',
+            tagline: 'THE FULL JOURNEY FOR GOODS ENTERING OR LEAVING KUWAIT',
+            img: "{{ url_for('static', filename='images/hero.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'The full journey for goods entering or leaving Kuwait, as full or part service.',
+            overview: 'We manage the whole process for goods coming into or going out of Kuwait. For imports, we work with our overseas agents to get rates, book the shipment, follow it to Kuwait and arrange delivery. For exports, we help with booking, documents and coordination with the agent at the destination.',
+            offers: [
+                'Rates from our overseas agents',
+                'Booking and shipment follow-up',
+                'Export bookings and shipping documents',
+                'Coordination with destination agent',
+                'Customs clearance and delivery',
+                'Full service or part service as preferred'
+            ],
+            steps: [
+                { num: '01', name: 'Full Service', desc: 'Shipping, clearance & delivery to door.' },
+                { num: '02', name: 'Freight & DO', desc: 'Cargo to Kuwait & DO release for self-clear.' },
+                { num: '03', name: 'Clearance Only', desc: 'Clearance & delivery for cargo in Kuwait.' }
+            ],
+            bestFor: 'Importers and exporters who want one partner for the whole journey.',
+            specs: [['Exports', 'Docs & agent sync'], ['Imports', 'Rates to delivery'], ['Style', 'Full or part']]
+        },
+        {
+            code: 'SERVICE 06',
+            title: 'Customs Clearance',
+            quoteLabel: 'Customs Clearance',
+            tagline: 'ACCURATE PAPERWORK FOR SMOOTHER CLEARANCE',
+            img: "{{ url_for('static', filename='images/hero3.png') }}",
+            fallbackImg: 'https://images.unsplash.com/photo-1565891786769-17dc83c444c5?auto=format&fit=crop&w=900&q=80',
+            shortDesc: 'Accurate paperwork, duty calculation and release of your Delivery Order.',
+            overview: 'Correct documents and accurate duty calculation help your cargo clear without delay or extra cost. Our clearance team understands Kuwait customs procedures and handles the paperwork for you, or supports you if you prefer to clear the cargo yourself.',
+            offers: [
+                'Pre-arrival review of invoices & packing lists',
+                'PAI & EPA approval guidance where applicable',
+                'Customs declaration (Bayan)',
+                'Duty calculation',
+                'Release of the Delivery Order (DO)',
+                'Import and export clearance'
+            ],
+            steps: [
+                { num: '01', name: 'Check', desc: 'Review documents before cargo arrives.' },
+                { num: '02', name: 'Declare', desc: 'Prepare Bayan declaration & calculate duties.' },
+                { num: '03', name: 'Release', desc: 'Clear cargo and arrange delivery.' }
+            ],
+            bestFor: 'Importers and exporters who want their paperwork checked and handled correctly.',
+            specs: [['Docs', 'Invoice, PL, BL/AWB'], ['Approvals', 'PAI & EPA'], ['Service', 'Full or DO release']]
+        }
+    ];
+
+    function renderCompactServicesGrid() {
+        const grid = document.getElementById('services-compact-grid');
+        if (!grid) return;
+        grid.innerHTML = SERVICES_FULL_DATA.map((s, idx) => `
+            <div class="group bg-white/95 dark:bg-[#130B24] border border-purple-500/20 hover:border-purple-500 rounded-xl overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between transition-all">
+                <div>
+                    <div class="h-24 w-full overflow-hidden relative bg-purple-950/20">
+                        <img src="${s.img}" onerror="this.src='${s.fallbackImg}'" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-2 left-2 bg-[#130B24]/85 text-purple-300 text-[10px] font-mono font-black px-2 py-0.5 rounded-md border border-purple-400/30">
+                            ${s.code}
+                        </span>
+                    </div>
+                    <div class="p-3.5">
+                        <h3 class="text-base font-black text-[#130B24] dark:text-white leading-snug">${s.title}</h3>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-300 font-medium leading-snug mt-1 line-clamp-2">${s.shortDesc}</p>
+                    </div>
+                </div>
+                <div class="px-3.5 pb-3 flex items-center justify-between gap-2 pt-1.5 border-t border-purple-500/10">
+                    <button type="button" onclick="openServiceModal(${idx})" class="text-purple-700 dark:text-purple-400 hover:underline text-[11px] font-black uppercase tracking-wider cursor-pointer">
+                        Explore &rarr;
+                    </button>
+                    <a href="#quote" onclick="selectServiceInQuote('${s.quoteLabel.replace(/'/g, "\\'")}')" class="text-[10px] font-bold px-2.5 py-1 rounded-md bg-purple-600/10 text-purple-800 dark:text-purple-200 hover:bg-purple-600 hover:text-white transition">
+                        Quote
+                    </a>
+                </div>
+            </div>
+        `).join('');
     }
 
-    function prevSlide() {
-        let prev = (currentSlide - 1 + slides.length) % slides.length;
-        showSlide(prev);
+    function openServiceModal(idx) {
+        const s = SERVICES_FULL_DATA[idx];
+        const modal = document.getElementById('serviceDetailModal');
+        if (!s || !modal) return;
+
+        document.getElementById('modalServiceCode').textContent = s.code;
+        document.getElementById('modalServiceTitle').textContent = s.title;
+        document.getElementById('modalServiceTagline').textContent = s.tagline;
+        const imgEl = document.getElementById('modalServiceImg');
+        imgEl.src = s.img;
+        imgEl.onerror = () => { imgEl.src = s.fallbackImg; };
+        imgEl.alt = s.title;
+
+        document.getElementById('modalServiceOverview').textContent = s.overview;
+        document.getElementById('modalServiceBestFor').textContent = ' ' + s.bestFor;
+
+        document.getElementById('modalServiceOffers').innerHTML = s.offers
+            .map(o => `<li class="p-2.5 rounded-lg bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/15">✓ ${o}</li>`)
+            .join('');
+
+        document.getElementById('modalServiceSteps').innerHTML = s.steps
+            .map(st => `<div class="p-3 rounded-lg bg-[#F7F5FA] dark:bg-[#090510] border border-purple-500/20">
+                <span class="text-purple-700 dark:text-purple-400 font-mono text-xs font-black">${st.num}</span>
+                <div class="text-xs font-black text-[#130B24] dark:text-white mt-0.5">${st.name}</div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${st.desc}</p>
+            </div>`)
+            .join('');
+
+        document.getElementById('modalServiceSpecs').innerHTML = s.specs
+            .map(([k, v]) => `<div class="p-2.5 rounded-lg bg-purple-500/5 border border-purple-500/15">
+                <span class="text-[10px] font-black uppercase text-purple-700 dark:text-purple-400 block">${k}</span>
+                <span class="text-[11px] font-bold text-[#130B24] dark:text-white">${v}</span>
+            </div>`)
+            .join('');
+
+        document.getElementById('modalQuoteBtn').onclick = () => {
+            hideServiceModal();
+            selectServiceInQuote(s.quoteLabel);
+        };
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
     }
 
-    function goToSlide(index) {
-        showSlide(index);
-        resetTimer();
+    function hideServiceModal() {
+        const modal = document.getElementById('serviceDetailModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
     }
 
-    function startTimer() {
-        slideInterval = setInterval(nextSlide, 5000);
+    function closeServiceModal(e) {
+        if (e.target && e.target.id === 'serviceDetailModal') {
+            hideServiceModal();
+        }
     }
 
-    function resetTimer() {
-        clearInterval(slideInterval);
+    function selectServiceInQuote(serviceName) {
+        const selectEl = document.getElementById('quote-service-type');
+        if (!selectEl) return;
+        for (let opt of selectEl.options) {
+            if (opt.value === serviceName) {
+                selectEl.value = serviceName;
+                break;
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCompactServicesGrid();
         startTimer();
-    }
-
-    startTimer();
+    });
 </script>
 
 {% endblock %}

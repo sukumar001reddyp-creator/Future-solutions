@@ -29,82 +29,79 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-image:
-                radial-gradient(circle at 15% 0%, rgba(168,85,247,0.10), transparent 45%),
-                radial-gradient(circle at 85% 90%, rgba(192,132,252,0.06), transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(19,11,36,0.02), transparent 60%);
+                radial-gradient(circle at 12% 0%, rgba(168,85,247,0.12), transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(192,132,252,0.08), transparent 42%),
+                radial-gradient(circle at 50% 50%, rgba(19,11,36,0.03), transparent 65%);
             background-attachment: fixed;
         }
         .font-display { font-family: 'Outfit', sans-serif; }
-        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #A855F7, #7E22CE);
-            border-radius: 6px;
-            border: 2px solid #090510;
+            border-radius: 999px;
+            border: 2px solid transparent;
         }
         #sidebar { transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
-        
+
         .glass {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08));
-            backdrop-filter: blur(35px) saturate(220%);
-            -webkit-backdrop-filter: blur(35px) saturate(220%);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+            backdrop-filter: blur(32px) saturate(210%);
+            -webkit-backdrop-filter: blur(32px) saturate(210%);
             border: 1px solid rgba(168, 85, 247, 0.22);
-            box-shadow: 0 20px 50px -12px rgba(9, 5, 16, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 45px -15px rgba(9, 5, 16, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
         .dark .glass {
-            background: linear-gradient(135deg, rgba(26, 15, 48, 0.75), rgba(9, 5, 16, 0.85));
-            border: 1px solid rgba(168, 85, 247, 0.18);
-            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(192, 132, 252, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+            background: linear-gradient(135deg, rgba(26, 15, 48, 0.78), rgba(9, 5, 16, 0.88));
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(192, 132, 252, 0.18);
         }
 
         .btn-3d {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 24px -4px rgba(168, 85, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 22px -5px rgba(168, 85, 247, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.18);
         }
         .btn-3d:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px -4px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 14px 28px -6px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
         .btn-3d:active {
             transform: translateY(1px);
-            box-shadow: 0 3px 12px -2px rgba(168, 85, 247, 0.4), inset 0 1px 2px rgba(0, 0, 0, 0.4);
         }
 
         .nav-link {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 12px 16px;
+            gap: 13px;
+            padding: 11px 15px;
             border-radius: 14px;
             color: #475569;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             border-left: 3px solid transparent;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             white-space: nowrap;
         }
         .dark .nav-link { color: #94A3B8; }
         .nav-link:hover {
-            background: rgba(168, 85, 247, 0.1);
+            background: rgba(168, 85, 247, 0.11);
             color: #7E22CE;
-            box-shadow: inset 0 1px 0 rgba(168, 85, 247, 0.2);
         }
         .dark .nav-link:hover { color: #C084FC; }
-        
+
         .nav-link.active {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(19, 11, 36, 0.15));
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(19, 11, 36, 0.12));
             color: #7E22CE;
             border-left: 3px solid #A855F7;
-            box-shadow: 0 8px 24px -4px rgba(168, 85, 247, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 20px -6px rgba(168, 85, 247, 0.3);
         }
         .dark .nav-link.active {
             color: #C084FC;
             border-left: 3px solid #A855F7;
-            box-shadow: 0 8px 24px -4px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(192, 132, 252, 0.2);
         }
         .nav-link svg {
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
             stroke-width: 2px;
             flex-shrink: 0;
         }
@@ -121,10 +118,10 @@
 
         .brand-mark {
             background: conic-gradient(from 180deg at 50% 50%, #7E22CE, #A855F7, #C084FC, #7E22CE);
-            box-shadow: 0 0 0 3px rgba(255,255,255,0.8), 0 12px 30px -6px rgba(168,85,247,0.6), inset 0 2px 6px rgba(255,255,255,0.6);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 12px 26px -6px rgba(168,85,247,0.55);
         }
-        .dark .brand-mark { box-shadow: 0 0 0 3px rgba(9,5,16,0.95), 0 12px 30px -6px rgba(168,85,247,0.45), inset 0 2px 6px rgba(255,255,255,0.3); }
-        
+        .dark .brand-mark { box-shadow: 0 0 0 3px rgba(9,5,16,0.95), 0 12px 26px -6px rgba(168,85,247,0.45); }
+
         .cta-shimmer { position: relative; overflow: hidden; }
         .cta-shimmer::after {
             content: '';
@@ -134,22 +131,21 @@
             animation: shimmer 3s ease-in-out infinite;
         }
         @keyframes shimmer { 0% { left: -60%; } 55%,100% { left: 130%; } }
-        
-        .social-icon { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease; }
+
+        .social-icon { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
         .social-icon:hover { transform: translateY(-2px) scale(1.08); }
     </style>
-    <!-- PWA Manifest & Mobile App Support -->
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <meta name="theme-color" content="#A855F7">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Future Solutions">
 </head>
 <body class="bg-skyLight dark:bg-darkBg text-[#130B24] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-purple-500 selection:text-white relative overflow-x-hidden">
 
-    <!-- Perfect Split-Screen Video Intro Splash Screen -->
+    <!-- Split-Screen Video Intro Splash Screen -->
     <div id="video-preloader" class="fixed inset-0 z-50 overflow-hidden pointer-events-auto flex">
-        <!-- Left Half Panel -->
         <div id="panel-left" class="w-1/2 h-full overflow-hidden relative transition-transform duration-1000 ease-in-out z-40 bg-black">
             <video autoplay muted playsinline class="fixed top-0 left-0 w-screen h-screen object-cover hidden sm:block opacity-90">
                 <source src="{{ url_for('static', filename='videos/ship-intro.mp4') }}" type="video/mp4">
@@ -159,7 +155,6 @@
             </video>
         </div>
 
-        <!-- Right Half Panel -->
         <div id="panel-right" class="w-1/2 h-full overflow-hidden relative transition-transform duration-1000 ease-in-out z-40 bg-black">
             <video autoplay muted playsinline class="fixed top-0 left-0 w-screen h-screen object-cover hidden sm:block opacity-100">
                 <source src="{{ url_for('static', filename='videos/ship-intro.mp4') }}" type="video/mp4">
@@ -169,35 +164,41 @@
             </video>
         </div>
 
-        <!-- Center Content & Skip Button -->
-        <div id="preloader-content" class="absolute inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-500 pointer-events-auto bg-black/40 backdrop-blur-xs">
+        <div id="preloader-content" class="absolute inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-500 pointer-events-auto bg-black/45 backdrop-blur-xs">
             <div class="text-center space-y-3 px-4">
+                <span class="inline-block text-[11px] font-extrabold tracking-[0.3em] uppercase text-purple-300 bg-purple-950/70 px-4 py-1 rounded-full border border-purple-400/30">
+                    GLA Golden Member • Kuwait &amp; Global
+                </span>
                 <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-widest text-white drop-shadow-lg">
                     FUTURE <span class="text-purple-400">SOLUTIONS</span>
                 </h1>
-                <p class="text-xs sm:text-sm tracking-[0.4em] text-purple-300 uppercase font-bold drop-shadow">
-                    Entering Global Maritime Network...
+                <p class="text-xs sm:text-sm tracking-[0.35em] text-purple-200 uppercase font-bold drop-shadow">
+                    Your Cargo. Our Commitment.
                 </p>
             </div>
 
-            <button onclick="closeVideoPreloader()" class="absolute bottom-10 z-50 px-6 py-2.5 rounded-xl bg-purple-600/85 hover:bg-purple-600 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all border border-purple-400/40 shadow-xl cursor-pointer">
+            <button onclick="closeVideoPreloader()" class="absolute bottom-10 z-50 px-6 py-2.5 rounded-xl bg-purple-600/90 hover:bg-purple-600 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all border border-purple-400/40 shadow-xl cursor-pointer">
                 Skip Intro &rarr;
             </button>
         </div>
     </div>
 
-    <!-- Top Corporate Bar with 3D Glassmorphism -->
+    <!-- Top Glass Navbar -->
     <header class="w-full glass px-3 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-40 transition-colors duration-300 border-b border-purple-500/20">
-        <div class="flex items-center space-x-2 sm:space-x-3">
-            <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-xl glass text-slate-700 dark:text-slate-200 focus:outline-none btn-3d">
+        <div class="flex items-center space-x-2.5 sm:space-x-3">
+            <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-xl glass text-slate-700 dark:text-slate-200 focus:outline-none btn-3d" aria-label="Toggle Menu">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
-            <div class="brand-mark w-9 h-9 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white font-black text-sm sm:text-lg">
-                🌐
+            <div class="brand-mark w-9 h-9 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white font-black text-sm sm:text-base">
+                FS
             </div>
             <div>
-                <a href="{{ url_for('index') }}" class="font-display text-xs sm:text-lg font-extrabold tracking-wide block leading-tight">FUTURE <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-gold to-goldLight">SOLUTIONS</span></a>
-                <span class="hidden sm:block text-[9px] tracking-[0.25em] text-slate-500 dark:text-slate-400 uppercase font-extrabold">Global Logistics & Supply Chain</span>
+                <a href="{{ url_for('index') }}" class="font-display text-xs sm:text-lg font-extrabold tracking-wide block leading-tight">
+                    FUTURE <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-gold to-goldLight">SOLUTIONS</span>
+                </a>
+                <span class="hidden sm:block text-[9px] tracking-[0.2em] text-slate-500 dark:text-slate-400 uppercase font-extrabold">
+                    Export Import &amp; Logistics • GLA Golden Member
+                </span>
             </div>
         </div>
 
@@ -226,13 +227,13 @@
     </header>
 
     <div class="flex flex-col md:flex-row flex-grow relative w-full">
-        <aside id="sidebar" class="fixed md:sticky top-[69px] left-0 h-[calc(100vh-69px)] w-72 glass border-r border-purple-500/20 dark:border-purple-500/15 p-6 flex flex-col justify-between z-30 transform -translate-x-full md:translate-x-0 transition-all duration-300">
+        <aside id="sidebar" class="fixed md:sticky top-[69px] left-0 h-[calc(100vh-69px)] w-72 glass border-r border-purple-500/20 dark:border-purple-500/15 p-5 flex flex-col justify-between z-30 transform -translate-x-full md:translate-x-0 transition-all duration-300 overflow-y-auto">
             <button onclick="toggleSidebar()" class="btn-3d hidden md:flex absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-gradient-to-br from-purple-600 to-gold text-white dark:text-[#090510] items-center justify-center text-sm hover:scale-110 transition-transform z-50 focus:outline-none border-2 border-white dark:border-[#090510]" title="Toggle Sidebar">
                 <span id="toggle-icon" class="font-black">&lsaquo;</span>
             </button>
 
-            <nav class="space-y-1.5 w-full">
-                <div class="nav-title font-display text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-black px-3 pb-3 transition-all duration-200 whitespace-nowrap">Navigation Menu</div>
+            <nav class="space-y-1 w-full">
+                <div class="nav-title font-display text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-black px-3 pb-2 transition-all duration-200 whitespace-nowrap">Navigation Menu</div>
 
                 <a href="{{ url_for('index') }}#home" id="link-home" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
@@ -240,7 +241,11 @@
                 </a>
                 <a href="{{ url_for('index') }}#services" id="link-services" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    <span class="nav-text transition-all duration-200">Services</span>
+                    <span class="nav-text transition-all duration-200">Services (01–06)</span>
+                </a>
+                <a href="{{ url_for('index') }}#workflow" id="link-workflow" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span class="nav-text transition-all duration-200">7-Step Workflow</span>
                 </a>
                 <a href="{{ url_for('index') }}#tracking" id="link-tracking" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
@@ -249,6 +254,10 @@
                 <a href="{{ url_for('index') }}#quote" id="link-quote" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                     <span class="nav-text transition-all duration-200">Get a Quote</span>
+                </a>
+                <a href="{{ url_for('index') }}#glossary" id="link-glossary" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span class="nav-text transition-all duration-200">Quick Glossary</span>
                 </a>
                 <a href="{{ url_for('index') }}#about" id="link-about" class="nav-link whitespace-nowrap" onclick="closeMobileSidebar()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
@@ -260,8 +269,10 @@
                 </a>
             </nav>
 
-            <div class="nav-footer pt-4 mt-4 border-t border-purple-500/20 dark:border-slate-800 text-[11px] text-slate-500 text-center font-semibold truncate transition-all duration-200">
-                &copy; 2026 Future Solutions
+            <div class="nav-footer pt-3 mt-3 border-t border-purple-500/20 dark:border-slate-800 text-[10px] text-slate-500 dark:text-slate-400 text-center font-semibold transition-all duration-200 space-y-0.5">
+                <div class="text-purple-700 dark:text-purple-400 font-black tracking-wider">★ GLA GOLDEN MEMBER</div>
+                <div>+965 922 00 132 / 134</div>
+                <div>&copy; 2026 Future Solutions</div>
             </div>
         </aside>
 
@@ -270,9 +281,9 @@
         </main>
     </div>
 
-    <!-- 1. DESKTOP SOCIAL MEDIA -->
+    <!-- Desktop Social Media Bar -->
     <aside aria-label="Social Media Links Desktop" class="hidden sm:flex fixed right-4 top-[50%] -translate-y-1/2 z-40 flex-col gap-2.5 p-2.5 glass rounded-2xl transition-all shadow-2xl">
-        <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="social-icon w-10 h-10 rounded-xl bg-purple-500/10 hover:bg-purple-500 text-purple-600 hover:text-white flex items-center justify-center font-bold shadow-sm">
+        <a href="https://wa.me/96592200132" target="_blank" rel="noopener noreferrer" title="WhatsApp Kuwait (+965 922 00 132)" class="social-icon w-10 h-10 rounded-xl bg-purple-500/10 hover:bg-purple-500 text-purple-600 hover:text-white flex items-center justify-center font-bold shadow-sm">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.371l-.361-.214-3.732.982 .998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.84 9.84 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.49 0 .16 5.33.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.558 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-icon w-10 h-10 rounded-xl bg-pink-500/10 hover:bg-pink-600 text-pink-600 hover:text-white flex items-center justify-center font-bold shadow-sm">
@@ -289,9 +300,9 @@
         </a>
     </aside>
 
-    <!-- 2. MOBILE SOCIAL MEDIA (Visible only on mobile, fixed at bottom-center) -->
+    <!-- Mobile Social Media Bar -->
     <aside id="mobile-social-bar" aria-label="Social Media Links Mobile" class="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 hidden flex-row gap-2 p-2 glass rounded-2xl shadow-2xl">
-        <a href="whatsapp://send?phone=+971501234567" title="WhatsApp App" class="social-icon w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold shadow-sm">
+        <a href="whatsapp://send?phone=+96592200132" title="WhatsApp App" class="social-icon w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold shadow-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.371l-.361-.214-3.732.982 .998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.84 9.84 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.49 0 .16 5.33.158 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.558 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
         <a href="instagram://user?username=futuresolutions" title="Instagram App" class="social-icon w-9 h-9 rounded-xl bg-pink-500/10 text-pink-600 flex items-center justify-center font-bold shadow-sm">
@@ -336,7 +347,6 @@
             }
         }
 
-        // Dark Mode Toggle Logic
         function toggleTheme() {
             const html = document.getElementById('html-root');
             const icon = document.getElementById('theme-icon');
@@ -352,7 +362,6 @@
             }
         }
 
-        // Initialize Theme on Load
         if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.getElementById('html-root').classList.add('dark');
             if(document.getElementById('theme-icon')) document.getElementById('theme-icon').textContent = '☀️';
@@ -364,15 +373,14 @@
             const panelLeft = document.getElementById('panel-left');
             const panelRight = document.getElementById('panel-right');
             const content = document.getElementById('preloader-content');
-            
+
             if(content) content.style.opacity = '0';
-            
+
             if(panelLeft && panelRight) {
                 panelLeft.style.transform = 'translateX(-100%)';
                 panelRight.style.transform = 'translateX(100%)';
             }
 
-            // Show mobile social bar once preloader closes
             const mobileSocial = document.getElementById('mobile-social-bar');
             if(mobileSocial) {
                 mobileSocial.classList.remove('hidden');
@@ -398,8 +406,7 @@
             document.addEventListener('DOMContentLoaded', () => {
                 const preloader = document.getElementById('video-preloader');
                 if(preloader) preloader.style.display = 'none';
-                
-                // Show mobile social bar immediately if preloader is skipped/hidden
+
                 const mobileSocial = document.getElementById('mobile-social-bar');
                 if(mobileSocial) {
                     mobileSocial.classList.remove('hidden');
@@ -446,14 +453,13 @@
     </script>
 
     <script>
-    // Register Service Worker for Mobile PWA Support
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/static/sw.js')
-                .then(reg => console.log('Service Worker registered!'))
-                .catch(err => console.log('Service Worker registration failed: ', err));
-        });
-    }
-</script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(reg => console.log('Service Worker registered!'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+    </script>
 </body>
 </html>
